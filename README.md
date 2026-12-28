@@ -1,5 +1,7 @@
 # L'Établi
 
+> **In English:** L'Établi ("The Workbench") is a free, offline website that teaches robotics to complete beginners. It includes 15 robot plans with parts lists, 3D-printable STL files, wiring and code, plus a wiring lab that explains your mistakes, 3D assembly and hands-on AI exercises. Download `index.html` and open it in your browser: nothing to install. The site is in French. The plans are a first version and have not been built on real hardware yet. MIT licence: use it, change it, share it.
+
 Quinze robots à construire soi-même, expliqués à quelqu'un qui n'a jamais soudé.
 
 Ouvre `L'Établi.html` d'un double-clic. Rien à installer, pas besoin d'Internet.
