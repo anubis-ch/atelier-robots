@@ -10,6 +10,7 @@ import { creerFiche, nomPiece } from './fiche.js';
 import { creerMonteur } from './monter.js';
 import { creerLabo } from './labo.js';
 import { creerIA } from './ia.js';
+import { creerEcole } from './ecole.js';
 import { ILLUSTRATIONS, brancherGuide } from './exercices.js';
 import PIECES from './pieces.json';
 import { src, serie } from './photos.js';
@@ -40,25 +41,27 @@ const labo = creerLabo({ planche, panneau, outils, rail, garde, texteFr, esc, ro
 const monteur = S && creerMonteur({ S, panneau, outils, scene: scene3d, garde, texteFr, assemblage: ASSEMBLAGE, photosDe, quitter: () => ouvrirRobot() });
 const ouvrirFiche = creerFiche({ fiche, S, garde, texteFr, esc, codeBloc, vign, photosDe, PIECES });
 const ouvrirIA = creerIA({ fiche, garde, texteFr, esc, codeBloc, enregistrer });
+const ouvrirEcole = creerEcole({ fiche, garde, texteFr, esc, robots: PROJETS, enregistrer });
 
 /* ---------- navigation ---------- */
 let affiche = null;
 function aller() {
-  const [p, id, onglet] = location.hash.slice(1).split('/'); const n = ['debuter', 'cartes', 'robots', 'labo', 'ia', 'ouverts', 'comparer'].includes(p) ? p : 'robots';
-  const r = n === 'robots' && (PROJETS.find(r => r.id === id) || projet), garde3d = r && page === 'robots' && affiche === r.id; fiche.onchange = fiche.oninput = fiche.onclick = null; ouvrirIA.arret();
+  const [p, id, onglet] = location.hash.slice(1).split('/'); const n = ['ecole', 'debuter', 'cartes', 'robots', 'labo', 'ia', 'ouverts', 'comparer'].includes(p) ? p : 'ecole';
+  const r = n === 'robots' && (PROJETS.find(r => r.id === id) || projet), garde3d = r && page === 'robots' && affiche === r.id; fiche.onchange = fiche.oninput = fiche.onclick = null; ouvrirIA.arret(); ouvrirEcole.arret();
   $$('.haut nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + n)); document.body.dataset.page = page = n;
   if (garde3d) { ouvrirFiche(r, onglet); lexique(); return true; }
   finirJeu(); monteur?.arret(); panneau.onclick = outils.onclick = null; taire(); bulle.hidden = true; affiche = null; if (S) S.pause = n === 'labo'; planche.hidden = n !== 'labo'; if (n !== 'labo') $('.info-broche').hidden = true; $('#retour').hidden = true;
   if (n === 'cartes') { carte = CARTES.find(c => c.id === id) || carte; ouvrirCarte(); }
   else if (n === 'robots') { projet = r; affiche = r.id; ouvrirRobot(); ouvrirFiche(r, onglet); }
   else if (n === 'labo') { fiche.innerHTML = ''; document.title = 'Labo · L’Établi'; labo.ouvrir(id); }
+  else if (n === 'ecole') { rail.innerHTML = ''; ouvrirEcole(id, onglet); }
   else if (n === 'ia') { document.title = 'IA · L’Établi'; ouvrirIA(id); }
   else if (n === 'debuter') ouvrirGuide(id);
   else if (n === 'ouverts') ouvrirOuverts();
   else ouvrirComparer();
   lexique();
 }
-addEventListener('hashchange', () => { const garde3d = aller(), o = $('.onglets', fiche); if (garde3d || page === 'ia' && scrollY > 200) { if (o && o.getBoundingClientRect().top < 0) o.scrollIntoView(); } else if (scrollY > 200 && !location.hash.startsWith('#debuter/')) scrollTo(0, 0); });
+addEventListener('hashchange', () => { if (/^#ecole\/./.test(location.hash)) { aller(); return; } const garde3d = aller(), o = $('.onglets', fiche); if (garde3d || page === 'ia' && scrollY > 200) { if (o && o.getBoundingClientRect().top < 0) o.scrollIntoView(); } else if (scrollY > 200 && !location.hash.startsWith('#debuter/')) scrollTo(0, 0); });
 const remplirRail = (l, actif, lien, img, sous) => { rail.innerHTML = l.map(o => `<a href="#${lien}/${o.id}"${o === actif ? ' aria-current="true"' : ''}>${img(o)}<span><b>${texteFr(o.nom)}</b><small>${texteFr(sous(o))}</small></span></a>`).join(''); const a = $('[aria-current]', rail); if (a && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = a.offsetLeft - 20; };
 
 /* ---------- cartes ---------- */
@@ -138,8 +141,8 @@ document.addEventListener('click', async e => {
 
 /* ---------- débuter ---------- */
 function ouvrirGuide(id) {
-  rail.innerHTML = ''; document.title = 'Débuter · L’Établi';
-  fiche.innerHTML = `<section class="intro"><h2>Débuter sans rien connaître</h2><p>Tout ce qu’il faut savoir avant le premier robot, dans l’ordre, sans formule.</p><nav class="sommaire" aria-label="Dans ce guide">${GUIDE.map(([i, t]) => `<button type="button" data-vers="g-${i}">${t}</button>`).join('')}<button type="button" data-vers="g-lexique">Lexique</button></nav></section>
+  rail.innerHTML = ''; document.title = 'Guide · L’Établi';
+  fiche.innerHTML = `<section class="intro"><h2>Le guide des gestes</h2><p>Les gestes pour de vrai : outils, soudure, mesures, impression. Pour comprendre l’électronique pas à pas, commence par <a href="#ecole">l’École</a>.</p><nav class="sommaire" aria-label="Dans ce guide">${GUIDE.map(([i, t]) => `<button type="button" data-vers="g-${i}">${t}</button>`).join('')}<button type="button" data-vers="g-lexique">Lexique</button></nav></section>
   ${GUIDE.map(([i, t, h, c]) => `<section class="lecon" id="g-${i}"><h3>${t}</h3>${ILLUSTRATIONS[i]?.avant || ''}${typo(ILLUSTRATIONS[i]?.sansTable ? h.replace(/<div class="defile"><table>.*?<\/table><\/div>/s, '') : h)}${ILLUSTRATIONS[i]?.apres || ''}${c ? codeBloc(c.titre, c.code) : ''}${i === 'servo' ? calcul() : ''}${i === 'imprimer' ? '<p class="actions"><button type="button" class="fort" data-stl="_essai/0">Télécharger la pièce témoin</button></p>' : ''}</section>`).join('')}
   <section id="g-lexique"><h3>Lexique</h3><dl class="lexique">${Object.entries(MOTS).sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([a, b]) => `<div><dt>${a[0].toUpperCase() + a.slice(1)}</dt><dd>${texteFr(b)}</dd></div>`).join('')}</dl></section>`;
   const f = $('#calcul'), maj = () => { const g = +f.g.value, cm = +f.cm.value, q = g * cm / 1000, k = marge(f.mo.value, q), [cl, a] = avis(k); $('#vg').textContent = g + ' g'; $('#vcm').textContent = cm + ' cm'; $('#res').innerHTML = `Effort : <b>${q.toFixed(1).replace('.', ',')} kg·cm</b>. Le ${f.mo.value} peut en faire ${MODELES[f.mo.value].couple.toString().replace('.', ',')}. Marge <b class="${cl}">× ${k.toFixed(1).replace('.', ',')}</b>, ${a}.`; }; f.oninput = maj; f.onsubmit = e => e.preventDefault(); maj(); brancherGuide(fiche, garde);
@@ -156,7 +159,7 @@ function ouvrirOuverts() {
 /* ---------- lexique au clic ---------- */
 const carteMot = $('#mot'), motifs = Object.keys(MOTS).sort((a, b) => b.length - a.length), reMot = new RegExp(`(?<![\\p{L}\\d])(${motifs.map(m => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(s?)(?![\\p{L}\\d])`, 'iu'), cleMot = w => motifs.find(m => m.toLowerCase() === w.toLowerCase());
 function lexique() {
-  carteMot.hidden = true; if (!['robots', 'cartes', 'debuter', 'ia'].includes(page)) return;
+  carteMot.hidden = true; if (!['robots', 'cartes', 'debuter', 'ia', 'ecole'].includes(page)) return;
   for (const sec of $$('section:not(#g-lexique)', fiche)) { const vus = new Set(), w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, n => n.parentElement.closest('a,button,code,pre,h2,h3,h4,svg,thead,form,label,small,summary,nav,textarea,.exo') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT), l = []; while (w.nextNode()) l.push(w.currentNode);
     for (let n of l) for (let k = 0; k < 4 && n; k++) { const m = reMot.exec(n.data); if (!m) break; const c = cleMot(m[1]), suite = n.splitText(m.index), reste = suite.splitText(m[0].length); if (!vus.has(c)) { vus.add(c); const b = document.createElement('button'); b.type = 'button'; b.className = 'mot'; b.dataset.mot = c; b.textContent = m[0]; suite.replaceWith(b); } n = reste; } }
 }
