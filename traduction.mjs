@@ -14,7 +14,7 @@ export function texte(t, html) {
   if (VIDES.test(t.trim())) return false;
   if (SEULS[fichier]?.includes(t.trim())) return true; const s = t.replace(TROU, ' ').replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ').trim(); if (/^\d+,\d+\s?(V|A|mA|W|s|kg|mm|cm|GHz)$/.test(s)) return true; if (!/\p{L}{2}/u.test(s) || JAMAIS.has(s)) return false; if (force && !/[;(){}=]/.test(s)) return true;
   if (/^\s*[.#[][\w-]|=>|^[Mm]-?\d|rgba?\(|url\(|^https?:|^data:|translate\(|rotate\(|scale\(|!important|^\w+\/[\w.+-]+$|sans-serif|^\(|^#ecole/.test(s) && !/\p{L}{3,}\s\p{L}{2,}\s\p{L}{2,}/u.test(s)) return false;
-  if (CODE(t) || /digitalRead|digitalWrite|^(lumiere|distance) <|\bint i\b|while \(true\)|\} else|\.stl$|^[\w-]+="[^"]*("|$)|_blank/.test(s)) return false;
+  if (CODE(t) || /digital(Read|Write)\(|^(lumiere|distance) <|\bint i\b|while \(true\)|\} else|\.stl$|^[\w-]+="[^"]*("|$)|_blank/.test(s)) return false;
   if (SEULS[fichier]?.includes(s)) return true;
   if (/^[\w.\-/:%~+@=,]+$/.test(s)) { if (html && /^[a-z]{3,}$/.test(s)) return true; if (/^[A-Z][a-z]{2,}$/.test(s)) return true; if (/^[a-z]{3,}$/.test(s)) refus.add(s); return false; }
   if (/^[a-z][\w-]*( [a-z][\w-]*)*$/.test(s) && !/[a-z]{3,} (de|du|des|la|le|les|un|une|en|au|et|ou|est|sur|par|pour|pas|avec|sans|dans|ce|se|ne|qui|que)\b|^(de|du|la|le|les|un|une|en|au|et|ou|sur|par|pour|pas|avec|sans|dans|ce) /.test(s)) { refus.add(s); return html && s.length > 6; }

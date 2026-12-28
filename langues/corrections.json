@@ -149,6 +149,7 @@
 "{0} sur une broche dorée, puis sur une autre. Un fil se pose.": "{0} on a gold pin, then on another one. A wire appears.",
 "Clique": "Click",
 "★ Une étoile de gagnée !": "★ You won a star!",
+"Les majuscules comptent : digitalWrite et DigitalWrite ne sont pas le même mot. Quand la carte refuse le programme, lis le numéro de ligne du message.": "Capital letters matter: digitalWrite and DigitalWrite are not the same word. When the board refuses the program, read the line number in the message.",
 "Convertisseur 1, 5,5 V": "Converter 1, 5.5 V",
 "Convertisseur 2, 5,5 V": "Converter 2, 5.5 V",
 "Votre premier test automatique": "Your first automatic test",
@@ -158,7 +159,13 @@
 "Plus de résistance, moins de courant, moins de lumière.": "More resistance, less current, less light.",
 "Rendez la bobine immuable (`frozen=True`), refusez un poids négatif dans `__post_init__`, puis écrivez `consommer(bobine, poids_g)` qui renvoie une nouvelle bobine grâce à `replace`.": "Make the spool immutable (`frozen=True`), reject a negative weight in `__post_init__`, then write `consommer(bobine, poids_g)`, which returns a new spool using `replace`.",
 "Ajouter une option `4. Tout effacer`, avec une confirmation `o/n`.": "Add an option `4. Tout effacer`, with a confirmation `o/n`.",
-"Ajoute un compteur. À la fin, affiche : `Gagné en 3 essais`": "Add a counter. At the end, display: `Gagné en 3 essais`"
+"Ajoute un compteur. À la fin, affiche : `Gagné en 3 essais`": "Add a counter. At the end, display: `Gagné en 3 essais`",
+"Ø 32 mm, 64 mm entre centres": "Ø 32 mm, 64 mm between centres",
+"Demi-coques Ø 36 mm, 1,2 mm": "Half shells Ø 36 mm, 1.2 mm",
+"Jeu de 0,8 mm autour du globe": "0.8 mm gap around the globe",
+"Tous les servos derrière": "All the servos at the back",
+"Tige M2, 35 à 50 mm": "M2 rod, 35 to 50 mm",
+"Affiche la couleur : `bleu`.": "Display the colour: `bleu`."
 },
 "de": {
 "Tu connais cette carte par cœur.": "Du kennst dieses Board auswendig.",
@@ -310,6 +317,7 @@
 "{0} sur une broche dorée, puis sur une autre. Un fil se pose.": "{0} auf einen goldenen Pin, dann auf einen anderen. Ein Draht erscheint.",
 "Clique": "Klicke",
 "★ Une étoile de gagnée !": "★ Ein Stern gewonnen!",
+"Les majuscules comptent : digitalWrite et DigitalWrite ne sont pas le même mot. Quand la carte refuse le programme, lis le numéro de ligne du message.": "Grossbuchstaben zählen: digitalWrite und DigitalWrite sind nicht dasselbe Wort. Wenn die Platine das Programm ablehnt, lies die Zeilennummer in der Meldung.",
 "Vue": "Ansicht",
 "À surveiller": "Darauf achten",
 "Pense à regarder sous la carte.": "Schau auch unter das Board.",
@@ -720,7 +728,22 @@
 "Les roues s’opposent : le robot tourne comme une toupie.": "Die Räder arbeiten gegeneinander: Der Roboter dreht sich wie ein Kreisel.",
 "La boucle est fermée. Clique encore pour relâcher.": "Der Stromkreis ist geschlossen. Klicke noch einmal, um loszulassen.",
 "La seule boucle est coupée. L’autre ampoule n’a rien, mais elle n’a plus de courant.": "Der einzige Stromkreis ist unterbrochen. Die andere Lampe ist nicht kaputt, aber sie hat keinen Strom mehr.",
-"{0} = {1}, {2} = {3}, zéros à ajouter : {4} ({5})": "{0} = {1}, {2} = {3}, Nullen anhängen: {4} ({5})"
+"{0} = {1}, {2} = {3}, zéros à ajouter : {4} ({5})": "{0} = {1}, {2} = {3}, Nullen anhängen: {4} ({5})",
+"Ouvre l’application du fabricant en Bluetooth et limite la portée à la taille de ta pièce.": "Öffne die App des Herstellers per Bluetooth und begrenze die Reichweite auf die Grösse deines Zimmers.",
+"Selon l’écran, jeu de 0,3 mm": "Je nach Display, 0,3 mm Spiel",
+"Centre de gravité à moins de 3 cm de l’axe": "Schwerpunkt weniger als 3 cm von der Achse entfernt",
+"Ouvre le <b>Gestionnaire de cartes</b> à gauche, cherche « esp32 » et installe celui d’Espressif. Compte plusieurs minutes.": "Öffne links den <b>Boardverwalter</b>, suche «esp32» und installiere den von Espressif. Das dauert einige Minuten.",
+"L’arrêt d’urgence coupe les moteurs, mais laisse le Pi allumé.": "Der Not-Aus schaltet die Motoren ab, lässt den Pi aber eingeschaltet.",
+"Adresse de retour vers la machine locale. Le serveur d’essai écoute sur 127.0.0.1 et sert le client installé sur le même poste. Ce montage permet de pratiquer HTTP sans dépendre d’un service extérieur.": "Adresse, die auf den eigenen Computer zurückführt. Der Testserver lauscht auf 127.0.0.1 und bedient den Client auf demselben Rechner. So lässt sich HTTP üben, ohne von einem externen Dienst abzuhängen.",
+"Quelle méthode ajoute un élément à la fin d’une liste ?": "Welche Methode fügt ein Element am Ende einer Liste an?",
+"Que provoque `figurine[\"couleur\"]` si la clé n’existe pas ?": "Was bewirkt `figurine[\"couleur\"]`, wenn der Schlüssel nicht existiert?",
+"Lire un message d’erreur en partant de la fin.": "Eine Fehlermeldung vom Ende her lesen.",
+"Le cas de référence : 3 cobras de 121 g et 320 min = 9,32 CHF ; avec 25 % de majoration = 11,65 CHF.": "Der Referenzfall: 3 Kobras zu 121 g und 320 min = 9,32 CHF; mit 25 % Aufschlag = 11,65 CHF.",
+"Sans la clause `WHERE`, l’`UPDATE` aurait retiré 50 g à toutes les bobines.": "Ohne die Klausel `WHERE` hätte `UPDATE` allen Spulen 50 g abgezogen.",
+"Le signe {0} ferme quelque chose qui n’était pas ouvert.": "Das Zeichen {0} schliesst etwas, das nicht geöffnet war.",
+"Le programme ne s’arrête jamais. Il doit afficher 1, 2 et 3.": "Das Programm hört nie auf. Es soll 1, 2 und 3 anzeigen.",
+"Redemande tant que la réponse n’est pas un entier, puis affiche : `Enfin : 7`": "Frage so lange nach, bis die Antwort eine ganze Zahl ist, und zeige dann: `Enfin : 7`",
+"Affiche la couleur : `bleu`.": "Zeige die Farbe an: `bleu`."
 },
 "es": {
 "Tu connais cette carte par cœur.": "Te sabes esta placa de memoria.",
@@ -872,6 +895,8 @@
 "{0} sur une broche dorée, puis sur une autre. Un fil se pose.": "{0} en un pin dorado y luego en otro. Aparece un cable.",
 "Clique": "Haz clic",
 "★ Une étoile de gagnée !": "★ ¡Has ganado una estrella!",
+"Les majuscules comptent : digitalWrite et DigitalWrite ne sont pas le même mot. Quand la carte refuse le programme, lis le numéro de ligne du message.": "Las mayúsculas importan: digitalWrite y DigitalWrite no son la misma palabra. Cuando la placa rechaza el programa, lee el número de línea del mensaje.",
+"Labo · L’Établi": "Laboratorio · L’Établi",
 "Plus de résistance, moins de courant, moins de lumière.": "Más resistencia, menos corriente, menos luz.",
 "Rouge : plus. Brun : moins. Orange : le message.": "Rojo: positivo. Marrón: negativo. Naranja: el mensaje.",
 "Sa taille se compte en microfarads (µF). Les gros modèles ont un sens : la bande claire marque le moins.": "Su tamaño se mide en microfaradios (µF). Los modelos grandes tienen un sentido: la banda clara marca el negativo.",
@@ -1189,7 +1214,12 @@
 "Vitesse": "Velocidad",
 "Compter les essais": "Contar los intentos",
 "Une méthode est une fonction attachée à une valeur. On l’appelle avec un point : `texte.lower()`. Les méthodes de chaîne ne modifient jamais le texte d’origine : elles en renvoient un nouveau.": "Un método es una función unida a un valor. Se llama con un punto: `texte.lower()`. Los métodos de cadena nunca modifican el texto original: devuelven uno nuevo.",
-"Un dictionnaire associe des clés à des valeurs : `fiche[\"nom\"]`.": "Un diccionario asocia claves con valores: `fiche[\"nom\"]`."
+"Un dictionnaire associe des clés à des valeurs : `fiche[\"nom\"]`.": "Un diccionario asocia claves con valores: `fiche[\"nom\"]`.",
+"Entraxe 21 × 12,5 mm": "Distancia entre ejes 21 × 12,5 mm",
+"1 à 16 Go": "De 1 a 16 GB",
+"≈ 105 à 120 (4 Go)": "≈ 105 a 120 (4 GB)",
+"Instruction lancée dans le terminal. Elle peut appeler un programme suivi d’arguments, comme `py` `bonjour.py`. La commande terminal et la ligne de code Python répondent à des interpréteurs différents.": "Instrucción que se lanza en el terminal. Puede llamar a un programa seguido de argumentos, como `py` `bonjour.py`. La orden del terminal y la línea de código Python responden a intérpretes distintos.",
+"Redemande tant que la réponse n’est pas un entier, puis affiche : `Enfin : 7`": "Vuelve a preguntar mientras la respuesta no sea un entero y luego muestra: `Enfin : 7`"
 },
 "it": {
 "Tu connais cette carte par cœur.": "Conosci questa scheda a memoria.",
@@ -1340,6 +1370,7 @@
 "À 100 cm, la voie est libre : `avance`.": "A 100 cm la via è libera: `avance`.",
 "{0} sur une broche dorée, puis sur une autre. Un fil se pose.": "{0} su un pin dorato, poi su un altro. Compare un filo.",
 "Clique": "Clicca",
-"★ Une étoile de gagnée !": "★ Hai vinto una stella!"
+"★ Une étoile de gagnée !": "★ Hai vinto una stella!",
+"Les majuscules comptent : digitalWrite et DigitalWrite ne sont pas le même mot. Quand la carte refuse le programme, lis le numéro de ligne du message.": "Le maiuscole contano: digitalWrite e DigitalWrite non sono la stessa parola. Quando la scheda rifiuta il programma, leggi il numero di riga del messaggio."
 }
 }
