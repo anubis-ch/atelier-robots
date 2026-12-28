@@ -56,7 +56,7 @@ Il faut un navigateur récent : Edge, Chrome ou Firefox.
 
 - **Les robots n'ont pas encore été construits.** Les pièces 3D ont été contrôlées par ordinateur, pas imprimées. Les programmes n'ont pas tourné sur de vrais robots.
 - **Le labo simplifie l'électricité.** Il apprend les bons réflexes, il ne remplace pas le multimètre.
-- **Les traductions ont été faites par une intelligence artificielle**, puis contrôlées par sondage. Le code des exemples reste en français. Une phrase bizarre ? Ouvre une « issue ».
+- **Les traductions ont été faites par une intelligence artificielle**, puis contrôlées par un programme et relues en partie. Le code des exemples reste en français. Une phrase bizarre ? Ouvre une « issue ».
 - **13 programmes du guide ne se lancent que sur un ordinateur** : ils ouvrent une fenêtre Windows, utilisent Internet ou ont besoin d'un fichier à toi.
 - **Les prix sont des estimations** en francs suisses.
 
@@ -91,12 +91,13 @@ Il faut [Node.js](https://nodejs.org).
 
 ### Corriger ou ajouter une langue
 
-Le code est écrit en français. À la construction, chaque phrase visible est remplacée par sa traduction, prise dans `langues/en.json`, `de.json`, `es.json` ou `it.json`. Pour corriger une phrase, change-la dans ce fichier et relance `npm run construire`. Une phrase absente s'affiche en français.
+Le code est écrit en français. À la construction, chaque phrase visible est remplacée par sa traduction, prise dans `langues/en.json`, `de.json`, `es.json` ou `it.json`. Les corrections relues à la main sont dans `langues/corrections.py` et passent avant. Pour corriger une phrase, ajoute-la là, lance `python langues/corrections.py`, puis `npm run construire`. Une phrase absente s'affiche en français.
 
 Pour traduire de nouveaux textes avec un modèle local ([LM Studio](https://lmstudio.ai)) :
 
     node langues/extraire.mjs unites.json
     python langues/traduire.py unites.json en,de,es,it
+    python langues/verifier.py unites.json en,de,es,it   # liste les phrases douteuses
 
 ## Droits
 
