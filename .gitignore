@@ -1,0 +1,5 @@
+node_modules/
+rendus/out/
+rendus/glb/
+rendus/tex/
+__pycache__/

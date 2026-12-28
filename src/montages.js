@@ -1,0 +1,100 @@
+// Dossiers de montage : cotes, servos, alimentation, gestes, réglages, pannes, schéma.
+// servos : [articulation, modèle, sortie, mini, neutre, maxi, charges, remarque] ; charges = [[grammes, cm], ...] au pire cas, le couple est calculé.
+// alim : [quoi, volts, ampères courants, ampères de pointe]. schema : quatre colonnes, puis liens « colonne-ligne » (p = puissance, s = signal, d = données).
+export const MODELES = {
+  SG90: { couple: 1.8, pointe: .7, poids: 9, volt: '4,8 à 6 V', usage: 'Petits gestes sans effort : drapeau, aiguille, stylo', note: 'Pignons en plastique : un choc les casse.' },
+  MG90S: { couple: 2.2, pointe: .8, poids: 13, volt: '4,8 à 6 V', usage: 'Têtes légères, petites pattes, paupières', note: 'Même taille que le SG90, pignons en métal.' },
+  MG996R: { couple: 11, pointe: 2.5, poids: 55, volt: '4,8 à 6 V', usage: 'Bases, doigts à tendons, pattes moyennes', note: 'Beaucoup de copies : compte plutôt 8 kg·cm sur un modèle inconnu.' },
+  DS3225: { couple: 21, pointe: 3, poids: 60, volt: '5 à 6,8 V', usage: 'Épaules et coudes', note: 'Les 25 kg·cm annoncés valent à 6,8 V. À 6 V, compte environ 21.' },
+  STS3215: { couple: 16.5, pointe: 2.7, poids: 55, volt: '5 V (version « 7,4 V ») ou 12 V', usage: 'Bras précis : il dit où il est', note: 'Servo « bus » : trois fils pour toute la chaîne, et un retour de position.' },
+  SCS0009: { couple: 2.3, pointe: 1, poids: 13, volt: '5 à 6 V', usage: 'Doigts, petites articulations précises', note: 'Le petit servo « bus », celui de l’Amazing Hand.' },
+};
+export const OUTILS = ['Tournevis de précision', 'Clés Allen 1,5 à 3 mm', 'Pince coupante et pince à dénuder', 'Fer à souder et étain', 'Multimètre', 'Gaine thermorétractable', 'Pied à coulisse', 'Lunettes de protection'];
+
+export const MONTAGES = {
+lueur: {
+  dims: [['Socle', 'Ø 130 × 45 mm', 'Bois tourné ou PLA, paroi 3 mm'], ['Globe', 'Ø 140 × 160 mm', 'Verre opale récupéré, ou PLA blanc de 0,8 mm imprimé en mode vase'], ['Plateau des LED', 'Ø 110 × 3 mm', 'Vissé sur les quatre plots du socle'], ['Fenêtre du radar', '40 × 20 mm, 2 mm d’épaisseur', 'En plastique : le radar ne traverse pas le métal']],
+  servos: [], alim: [['Anneau de 16 LED, blanc à fond', 5, .3, .96], ['ESP32', 5, .1, .5], ['DFPlayer et haut-parleur', 5, .1, .6], ['Radar LD2410C', 5, .08, .1]],
+  schema: [['Alimentation 5 V, 3 A'], ['Radar LD2410C', 'ESP32'], ['DFPlayer Mini'], ['Anneau 16 LED', 'Haut-parleur 4 Ω']], liens: '00-10p 00-11p 00-20p 00-30p 10-11s 11-20d 11-30s 20-31s',
+  montage: [
+    ['Essai sur plaque', '2 h', ['Pique l’ESP32 à cheval sur la rainure centrale de la plaque.', 'Relie le + et le − de l’alimentation aux deux rails. Mesure 5 V avant de continuer.', 'Soude trois fils de 15 cm à l’anneau : 5V, GND, DIN. Le DIN reçoit la résistance de 330 Ω.', 'Mets le condensateur de 1000 µF entre 5V et GND, bande claire vers le moins.']],
+    ['Le capteur', '1 h', ['Relie OUT du radar à D27, VCC au 5 V, GND au rail commun.', 'Ouvre l’application du fabricant en Bluetooth et limite la portée à la taille de ta pièce.', 'Oriente la face des antennes vers la pièce, sans fil devant.']],
+    ['Le son', '1 h', ['Formate la microSD en FAT32. Crée le dossier « mp3 » et copie 0001.mp3.', 'Place la résistance de 1 kΩ entre TX2 et le RX du lecteur : elle supprime le bourdonnement.', 'Relie le haut-parleur à SPK1 et SPK2 seulement.']],
+    ['Mise en boîte', '3 h', ['Reporte le montage sur une plaque à souder de 5 × 7 cm, fil par fil, dans le même ordre.', 'Perce le passage du câble et fais un nœud à l’intérieur pour qu’il ne s’arrache pas.', 'Fixe le haut-parleur contre une grille de trous de 3 mm.', 'Laisse deux fentes en bas et deux en haut : l’air doit circuler.']]],
+  reglages: ['Luminosité : commence à 80 sur 255. L’œil voit peu de différence au-dessus de 150.', 'Délai d’extinction : 30 s dans une entrée, 5 min dans un salon.', 'Volume du lecteur entre 12 et 20.'],
+  pannes: [['Les LED scintillent ou prennent des couleurs folles', 'La masse de l’alimentation n’est pas reliée à celle de l’ESP32, ou le fil DIN dépasse 30 cm.'], ['Aucun son', 'Carte SD en exFAT, ou RX et TX inversés.'], ['Elle s’allume dans une pièce vide', 'Le radar voit un ventilateur, un rideau ou la pièce d’à côté : baisse sa portée.']],
+},
+bouille: {
+  dims: [['Coque de tête', '150 × 110 × 88 mm', 'PLA, paroi 2,5 mm, fermée par quatre vis M3'], ['Cadre d’écran', 'Selon l’écran, jeu de 0,3 mm', 'Mesure ton écran avant d’imprimer'], ['Étrier de nuque', '41 × 28 × 29 mm', 'PETG, remplissage 50 %'], ['Socle', '140 × 120 × 45 mm', 'Le Pi 5 et son ventilateur dedans']],
+  servos: [['Cou, gauche-droite', 'MG90S', 'PCA9685, 0', 30, 90, 150, null, 'Il porte la tête, 350 g, posée bien au centre'], ['Nuque, haut-bas', 'MG90S', 'PCA9685, 1', 65, 90, 115, [[350, 3]], 'Centre de gravité à moins de 3 cm de l’axe']],
+  alim: [['Raspberry Pi 5 et écran', 5, 2.2, 5], ['Deux MG90S (alimentation séparée)', 5, .4, 1.6]],
+  schema: [['Alimentation Pi, 27 W', 'Alimentation 5 V, 4 A'], ['PC avec LM Studio', 'Raspberry Pi 5'], ['PCA9685'], ['Écran', 'Micro et haut-parleur', 'Servo cou', 'Servo nuque']], liens: '00-11p 01-20p 10-11d 11-20d 11-30d 11-31d 20-32s 20-33s',
+  montage: [
+    ['Le cerveau, sur la table', '1 journée', ['Installe Raspberry Pi OS 64 bits sur la microSD, avec le Wi-Fi et SSH activés.', 'Clipse le ventilateur, branche-le à sa prise à quatre broches.', 'Branche le micro et le haut-parleur, puis teste avec arecord et aplay.', 'Fais fonctionner toute la conversation avant de toucher à la mécanique.']],
+    ['Le cou', '4 h', ['Centre les deux servos à 90° avant de visser quoi que ce soit.', 'Le premier servo passe dans la fenêtre du couvercle, axe vers le haut. Mets ses deux vis.', 'Visse l’étrier sur son palonnier, bien centré.', 'Glisse le servo de nuque dans l’étrier. Son palonnier se visse sur l’attache de nuque.']],
+    ['La tête', '4 h', ['Place l’écran le plus bas possible : la tête bascule moins.', 'Cherche le point d’équilibre sur ton doigt, puis visse l’attache de nuque à cette hauteur, dans la coque.', 'Fais passer la nappe et l’USB au centre du cou, avec 8 cm de mou.']],
+    ['Finitions', '3 h', ['Colle le haut-parleur dans le socle, le micro dans la tête, le plus loin possible l’un de l’autre.', 'Mets un anneau de mousse sous le socle contre les vibrations.']]],
+  reglages: ['Limite la nuque entre 65° et 115° dans le programme.', 'Vitesse : 60° par seconde au plus, sinon la tête oscille.', 'Coupe le micro pendant que la voix sort, plus 300 ms.'],
+  pannes: [['Il se répond à lui-même', 'Le micro entend le haut-parleur : coupe l’écoute pendant qu’il parle.'], ['Le Pi redémarre quand la tête bouge', 'Les servos sont sur le 5 V du Pi : donne-leur leur alimentation.'], ['La tête tremble à l’arrêt', 'Coupe le signal après deux secondes sans mouvement.']],
+},
+luma: {
+  dims: [['Base', 'Ø 180 × 45 mm, lestée à 1,2 kg', 'Disque d’acier ou sable collé. Sans lest, elle bascule'], ['Plateau tournant', 'Roulement à billes plat Ø 100 mm', 'Type « lazy Susan »'], ['Bras', '180 mm entre axes, 7 mm d’épaisseur', 'PETG à 60 %'], ['Avant-bras', '180 mm entre axes, 6 mm d’épaisseur', 'PETG à 60 %'], ['Abat-jour', 'Ø 120 × 85 mm, 1,6 mm', 'PETG : le PLA ramollit près des LED'], ['Support caméra', 'Ø 40 mm au centre de l’anneau', 'Vis M2 de 6 mm'], ['Ressorts', 'Traction, 60 mm, environ 0,2 N/mm', 'À ajuster : ils portent la moitié du poids']],
+  servos: [['Base, gauche-droite', 'MG996R', 'PCA9685, 0', 20, 90, 160, null, 'Le plateau porte le poids'], ['Épaule', 'DS3225', 'PCA9685, 1', 45, 90, 135, [[150, 36], [100, 27], [60, 18], [100, 9]], 'Sans compter les ressorts'], ['Coude', 'DS3225', 'PCA9685, 2', 30, 90, 150, [[150, 18], [100, 9]], ''], ['Tête, haut-bas', 'MG90S', 'PCA9685, 3', 40, 90, 140, [[120, 4]], ''], ['Tête, inclinaison', 'MG90S', 'PCA9685, 4', 60, 90, 120, [[100, 2]], 'C’est elle qui donne l’air curieux']],
+  alim: [['Cinq servos en 6 V', 6, 2, 10.1], ['Raspberry Pi 5, caméra et ESP32', 5, 2, 5], ['Anneau de 16 LED (luminosité limitée)', 5, .3, .5]],
+  schema: [['Alimentation Pi, 27 W', 'Alimentation 6 V, 10 A', 'Fusible et interrupteur'], ['Caméra', 'Raspberry Pi 5', 'ESP32'], ['PCA9685', '74AHCT125'], ['Servo base', 'Servo épaule', 'Servo coude', 'Servos tête (2)', 'Anneau 16 LED', 'Micro et haut-parleur']], liens: '00-11p 01-02p 02-20p 10-11d 11-12d 12-20d 12-21s 20-30s 20-31s 20-32s 20-33s 21-34s 11-35d 11-34p',
+  montage: [
+    ['Préparer les servos', '1 h', ['Branche chaque servo seul sur la sortie 0 et envoie 90°.', 'Colle une étiquette avec son nom et son numéro de sortie.', 'Ne tourne plus jamais un servo à la main par son palonnier.']],
+    ['La base', '3 h', ['Colle le lest au fond, puis visse le plateau tournant.', 'Le servo de base se visse sous le dessus de base. Son palonnier entraîne le plateau tournant.', 'Passe les câbles par le trou de 16 mm, avec une boucle de 15 cm : le plateau tourne.']],
+    ['Le bras', '4 h', ['Visse l’équerre d’épaule sur le plateau tournant, puis le servo d’épaule dans sa fenêtre.', 'Servo à 90°, visse le bras sur le palonnier métallique, incliné de 25° vers l’arrière.', 'Mets du frein-filet moyen sur les vis métal contre métal, jamais sur le plastique.', 'Même méthode au coude, avec l’avant-bras.']],
+    ['Les ressorts', '1 h', ['Bras débranché, accroche un ressort de chaque côté.', 'Déplace le point d’accroche jusqu’à ce que le bras tienne presque seul à l’horizontale.', 'Attache un fil de sécurité dans chaque ressort : s’il casse, il ne part pas.']],
+    ['La tête', '4 h', ['Visse la caméra au centre de l’anneau, un peu en avant pour éviter les reflets.', 'Glisse un diffuseur blanc de 1 mm sur les LED, percé pour l’objectif.', 'Monte l’inclinaison, puis le haut-bas, au plus près du centre de gravité.']],
+    ['Les câbles', '2 h', ['Utilise du fil souple à gaine silicone : 0,5 mm² pour la puissance, 0,14 mm² pour les signaux.', 'Laisse une boucle libre de 5 cm à chaque articulation.', 'Attache la nappe caméra à plat, sans pli marqué, loin des fils des servos.', 'Bouge chaque axe à la main sur toute sa course : rien ne doit tirer.']],
+    ['Première mise sous tension', '1 h', ['Mesure 6 V sur le bornier avant de brancher le PCA9685.', 'Branche un servo à la fois, main sur l’interrupteur.', 'Vérifie que la course programmée s’arrête avant la butée mécanique.']]],
+  reglages: ['Règle les tableaux mini et maxi du programme, un degré avant la première gêne.', 'PAS à 0,8 donne 40° par seconde. Descends à 0,4 pour une lampe calme.', 'Zone morte : ignore un écart de visage inférieur à 4 % de l’image, sinon elle tremblote.', 'Seuil du visage : note les scores pendant une journée, puis place le seuil entre les tiens et ceux des autres.'],
+  pannes: [['Le bras retombe d’un coup', 'Tension trop basse sous l’effort : fils trop fins ou alimentation trop faible.'], ['L’épaule chauffe', 'Les ressorts ne portent pas assez. Un servo ne doit pas forcer à l’arrêt.'], ['Elle fuit le visage au lieu de le suivre', 'Change le signe de la correction de cap dans visage.py.'], ['Image de caméra rayée', 'La nappe passe le long des fils des servos : écarte-la.']],
+  refs: [['LeLamp, lampe robot ouverte à cinq axes', 'https://github.com/humancomputerlab/LeLamp']],
+},
+roulo: {
+  dims: [['Plateau bas', '200 × 180 × 5 mm', 'Contreplaqué. Moteurs et batterie'], ['Plateau haut', '200 × 180 × 3 mm', 'Pi, ESP32 et pilote'], ['Entretoises', 'M3 × 60 mm, six pièces', 'Laiton ou nylon'], ['Entraxe des roues', '210 mm', 'À mesurer : le programme en a besoin'], ['Capteurs de vide', 'À 15 mm du sol, 40 mm devant les roues', 'Le temps de freiner'], ['Tête', '150 × 100 × 60 mm', 'Écran, caméra et micro']],
+  servos: [['Moteur gauche', 'Réducteur 12 V', 'TB6612, A', '', '', '', null, '100 tours/min, roue de 70 mm : environ 0,35 m/s'], ['Moteur droit', 'Réducteur 12 V', 'TB6612, B', '', '', '', null, 'Monté en miroir : inverse son sens dans le code']],
+  alim: [['Deux moteurs', 12, .6, 2.4], ['Pi 5, écran et caméra, vus du 12 V', 12, 1.2, 2.4], ['ESP32 et capteurs, vus du 12 V', 12, .1, .2]],
+  schema: [['Batterie 12 V', 'Fusible', 'Arrêt d’urgence', 'Convertisseur 5 V'], ['Caméra et écran', 'Raspberry Pi 5', 'ESP32'], ['TB6612', 'Distance (3)', 'Vide (2)'], ['Moteur gauche', 'Moteur droit', 'Micro et haut-parleur']], liens: '00-01p 01-02p 01-03p 02-20p 03-11p 10-11d 11-12d 12-20s 12-21d 12-22s 20-30p 20-31p 11-32d',
+  montage: [
+    ['Le châssis', '5 h', ['Trace l’axe des roues à 60 mm de l’arrière. La batterie se place juste devant.', 'Visse les équerres des moteurs. Les deux axes doivent être parfaitement alignés.', 'Cale la roue folle pour que le plateau soit de niveau.']],
+    ['La puissance', '4 h', ['Ordre obligatoire : batterie, fusible de 7,5 A, puis arrêt d’urgence vers les moteurs et convertisseur vers le Pi.', 'Règle le convertisseur à 5,1 V, sans rien derrière, et vérifie au multimètre.', 'Fils de 1 mm² côté batterie. Protège chaque borne nue.']],
+    ['Les moteurs', '3 h', ['Soude un condensateur de 100 nF entre les bornes de chaque moteur.', 'Câble le TB6612, puis teste robot sur cales.', 'Vérifie que l’arrêt d’urgence coupe les roues pendant que le Pi reste allumé.']],
+    ['Les capteurs', '4 h', ['Branche un seul capteur de distance et valide-le.', 'Ajoute les deux autres avec leur fil XSHUT, puis donne une adresse à chacun au démarrage.', 'Règle les capteurs de vide au bord d’une table, robot tenu à la main.']],
+    ['La tête', '1 journée', ['Reprends la tête de Bouille, sans le servo de nuque.', 'Garde le centre de gravité sous 100 mm de haut, sinon il pique du nez au freinage.']]],
+  reglages: ['Compte les impulsions sur un mètre exact, dix fois, et garde la moyenne.', 'Limite l’accélération : 0,5 s pour atteindre la pleine vitesse.', 'Distance d’arrêt mesurée + 10 cm = seuil du capteur avant.'],
+  pannes: [['Il tourne en rond', 'Un moteur est inversé, ou un codeur est débranché.'], ['Le Pi signale une tension basse', 'Convertisseur trop faible ou fils trop longs.'], ['Il a peur du soleil', 'La lumière directe aveugle les capteurs : ajoute une petite visière.'], ['Il s’arrête sans raison', 'Aucun ordre reçu depuis 400 ms : le programme du Pi est trop lent ou arrêté.']],
+  refs: [['Sprout, Pi 5 sur roues avec voix et visages', 'https://github.com/Ut8v/Sprout'], ['linorobot2, navigation ROS 2', 'https://github.com/linorobot/linorobot2']],
+},
+pince: {
+  dims: [['Bras supérieur', '116 mm entre axes', 'Fichiers STL du SO-101'], ['Avant-bras', '135 mm entre axes', 'Fichiers STL du SO-101'], ['Impression', 'PLA+, buse 0,4, couche 0,2, 15 % de remplissage', 'Réglages courants : vérifie le guide du projet'], ['Fixation', 'Deux serre-joints', 'Sur une table lourde, pas sur une planche libre']],
+  servos: [['1. Rotation de base', 'STS3215', 'Bus, n° 1', '', 'Milieu', '', null, 'Pignons 1/345'], ['2. Épaule', 'STS3215', 'Bus, n° 2', '', 'Milieu', '', [[150, 33], [110, 28], [130, 18], [80, 6]], 'Avec un objet de 150 g, bras tendu'], ['3. Coude', 'STS3215', 'Bus, n° 3', '', 'Milieu', '', [[150, 22], [110, 17], [130, 7]], ''], ['4. Poignet, haut-bas', 'STS3215', 'Bus, n° 4', '', 'Milieu', '', [[150, 10], [80, 5]], ''], ['5. Poignet, rotation', 'STS3215', 'Bus, n° 5', '', 'Milieu', '', null, ''], ['6. Pince', 'STS3215', 'Bus, n° 6', '', 'Milieu', '', null, 'Limite la force dans le logiciel']],
+  alim: [['Six STS3215, version « 7,4 V », sous 5 V', 5, 1.8, 5]],
+  schema: [['Alimentation 5 V, 5 A'], ['PC avec LeRobot', 'Caméra USB'], ['Carte de servos série'], ['Servo 1', 'Servo 2', 'Servo 3', 'Servo 4', 'Servo 5', 'Servo 6']], liens: '00-20p 11-10d 10-20d 20-30d 30-31d 31-32d 32-33d 33-34d 34-35d',
+  montage: [
+    ['Numéroter', '1 h', ['Tous les servos sortent d’usine avec le numéro 1.', 'Branche-les un par un et lance lerobot-setup-motors.', 'Écris le numéro au feutre sur chaque boîtier.']],
+    ['Imprimer', '15 à 20 h de machine', ['Imprime d’abord la pièce témoin pour vérifier les jeux.', 'Retire les supports au cutter, lame vers l’extérieur.']],
+    ['Monter', '4 à 6 h', ['Commence par la base et remonte vers la pince.', 'Mets chaque servo au milieu de sa course avant de poser son palonnier.', 'Passe le câble du servo suivant avant de fermer chaque pièce.', 'Serre en croix, sans forcer : les vis taraudent le plastique.']],
+    ['Calibrer', '30 min', ['Lance lerobot-calibrate et place le bras au milieu de sa course.', 'Fais parcourir à chaque articulation toute sa course, à la main.', 'Garde le fichier de calibration : il est propre à ton bras.']]],
+  reglages: ['Commence avec une vitesse et un couple réduits.', 'Trace au sol la zone que le bras atteint, et garde-la libre.', 'Pour l’apprentissage : 50 démonstrations, même lumière, objet à des places variées.'],
+  pannes: [['Un servo ne répond pas', 'Deux servos portent le même numéro, ou le câble précédent est mal enfoncé.'], ['Le bras tremble en bout de course', 'Trop de poids ou trop loin : à 150 g bras tendu, la marge est déjà faible.'], ['Les servos clignotent et lâchent', 'Protection thermique : laisse refroidir et allège.']],
+  refs: [['SO-101, plans officiels', 'https://github.com/TheRobotStudio/SO-ARM100'], ['Guide LeRobot du SO-101', 'https://huggingface.co/docs/lerobot/so101']],
+},
+quatro: {
+  dims: [['Corps', '150 × 80 × 35 mm', 'PLA, paroi 2 mm'], ['Cuisse', '50 mm entre axes, 6 mm d’épaisseur', 'PETG à 50 %'], ['Tibia', '50 mm entre axe et sol', 'PETG, bout en TPU ou gaine caoutchouc'], ['Écart des hanches', '100 mm en long, 90 mm en large', ''], ['Poids visé', '400 g avec la batterie', 'Pèse à chaque étape']],
+  servos: [['Avant gauche, hanche', 'MG90S', '0', 45, 90, 135, [[200, 2]], 'Au trot, deux pattes portent tout'], ['Avant gauche, genou', 'MG90S', '1', 20, 90, 160, [[200, 3.3]], ''], ['Avant droite, hanche', 'MG90S', '2', 45, 90, 135, [[200, 2]], 'Monté en miroir'], ['Avant droite, genou', 'MG90S', '3', 20, 90, 160, [[200, 3.3]], ''], ['Arrière gauche, hanche', 'MG90S', '4', 45, 90, 135, [[200, 2]], ''], ['Arrière gauche, genou', 'MG90S', '5', 20, 90, 160, [[200, 3.3]], ''], ['Arrière droite, hanche', 'MG90S', '6', 45, 90, 135, [[200, 2]], 'Monté en miroir'], ['Arrière droite, genou', 'MG90S', '7', 20, 90, 160, [[200, 3.3]], '']],
+  alim: [['Huit MG90S', 5.5, 1.6, 6.4], ['ESP32 et capteur', 5.5, .1, .5]],
+  schema: [['Batterie 7,4 V', 'Fusible et interrupteur', 'Convertisseur 5,5 V, 8 A'], ['MPU6050', 'ESP32'], ['PCA9685'], ['Pattes avant (4 servos)', 'Pattes arrière (4 servos)']], liens: '00-01p 01-02p 02-11p 02-20p 10-11d 11-20d 20-30s 20-31s',
+  montage: [
+    ['Les pattes', '6 h', ['Centre les huit servos à 90°.', 'À 90°, la cuisse pend à la verticale et le tibia fait un angle droit avec elle.', 'Visse chaque palonnier par les fentes, avec ses petites vis. Il ne doit pas bouger.', ]],
+    ['Le corps', '4 h', ['Visse les hanches, puis la batterie bien au centre, en bas.', 'Colle le MPU6050 à plat, au milieu, flèche X vers l’avant.']],
+    ['Le câblage', '3 h', ['Règle le convertisseur à 5,5 V avant de brancher.', 'Tresse les trois fils de chaque servo, et coupe-les à longueur.', 'Mets un condensateur de 1000 µF sur le bornier du PCA9685.']],
+    ['Premiers pas', '1 journée', ['Suspends le robot par une ficelle et lance la marche dans le vide.', 'Pose-le ensuite sur un tapis fin, qui accroche un peu.']]],
+  reglages: ['Corrige chaque servo de quelques degrés pour que les quatre pieds touchent.', 'Commence par des pas de 20 mm en 1,2 s, puis accélère.', 'S’il recule, inverse le signe de x dans la fonction patte.'],
+  pannes: [['Il s’affaisse', 'Tension qui chute : batterie faible ou convertisseur trop petit.'], ['Il tourne en marchant droit', 'Un côté fait des pas plus longs : corrige la longueur à gauche ou à droite.'], ['Un genou claque', 'Pignon abîmé : garde deux servos de rechange.']],
+  refs: [['Sesame, huit MG90 et un ESP32', 'https://github.com/dorianborian/sesame-robot'], ['OpenCat, le logiciel des robots Petoi', 'https://github.com/PetoiCamp/OpenCat-Quadruped-Robot'], ['TNY-360, douze MG996R', 'https://github.com/TNY-Robotics/TNY-360']],
+},
+};
