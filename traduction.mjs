@@ -6,11 +6,13 @@ const A = '\uE000', Z = '\uE001', TROU = /\uE000(\d+)\uE001/g, INLINE = /^<\/?(b
 export const unites = new Map(), refus = new Set(), logique = new Set(), OU = new Map(); let fichier = '';
 const unite = t => { if (!unites.has(t)) unites.set(t, unites.size); if (!OU.has(t)) OU.set(t, fichier); return unites.get(t); };
 // Mots seuls, sans accent ni majuscule : ils ressemblent à des noms techniques, on les nomme ici.
-const SEULS = { 'blocs.js': ['fois'], 'anims.js': ['noir', 'brun', 'rouge', 'orange', 'jaune', 'vert', 'bleu', 'violet', 'gris', 'blanc'], 'electricite.js': ['trop faible'], 'monter.js': ['trop faible'], 'fiche.js': ['trop faible'], 'main.js': ['trop faible'] }; let force = false;
+const SEULS = { 'blocs.js': ['fois'], 'anims.js': ['noir', 'brun', 'rouge', 'orange', 'jaune', 'vert', 'bleu', 'violet', 'gris', 'blanc'], 'electricite.js': ['trop faible'], 'monter.js': ['trop faible'], 'fiche.js': ['trop faible'], 'main.js': ['trop faible'], 'labo.js': ['fils'], 'page.html': ['IA'] }; let force = false;
 const JAMAIS = new Set(['Français', 'English', 'Español', 'Italiano', 'Deutsch', 'Luma', 'Bouille', 'Roulo', 'Pince', 'Quatro', 'Pousse', 'Filou', 'Plume', 'Lueur', 'Vigie', 'Mirette', 'Bipo', 'Poigne', 'Dandy', 'Tisse', 'Arduino', 'Thor', 'Sprout', 'Sesame', 'L’Établi', 'Segoe UI', 'Bahnschrift', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Space', 'Consolas']);
 const CODE = t => /#include|void (setup|loop)|^import \w|^from \w+ import|\bdef \w+\(|^pip |^sudo |^#!\/|\bconst int\b|\bServo \w+;/m.test(t) && /[;(){}=]|^import |^from /m.test(t);
+const VIDES = /^[\w. =]+\([^)]*\);$|^le la les un une des|^\d+ \d+px |^[A-Z0-9+\-.]+( [A-Z0-9+\-.]+)+$|^(\w+\.[\w+-]+ )+\w+\.[\w+-]+$/; // mots ignorés, polices, noms de broches
 export function texte(t, html) {
-  const s = t.replace(TROU, ' ').replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ').trim(); if (/^\d+,\d+\s?(V|A|mA|W|s|kg|mm|cm|GHz)$/.test(s)) return true; if (!/\p{L}{2}/u.test(s) || JAMAIS.has(s)) return false; if (force && !/[;(){}=]/.test(s)) return true;
+  if (VIDES.test(t.trim())) return false;
+  if (SEULS[fichier]?.includes(t.trim())) return true; const s = t.replace(TROU, ' ').replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ').trim(); if (/^\d+,\d+\s?(V|A|mA|W|s|kg|mm|cm|GHz)$/.test(s)) return true; if (!/\p{L}{2}/u.test(s) || JAMAIS.has(s)) return false; if (force && !/[;(){}=]/.test(s)) return true;
   if (/^\s*[.#[][\w-]|=>|^[Mm]-?\d|rgba?\(|url\(|^https?:|^data:|translate\(|rotate\(|scale\(|!important|^\w+\/[\w.+-]+$|sans-serif|^\(|^#ecole/.test(s) && !/\p{L}{3,}\s\p{L}{2,}\s\p{L}{2,}/u.test(s)) return false;
   if (CODE(t) || /digitalRead|digitalWrite|^(lumiere|distance) <|\bint i\b|while \(true\)|\} else|\.stl$|^[\w-]+="[^"]*("|$)|_blank/.test(s)) return false;
   if (SEULS[fichier]?.includes(s)) return true;
@@ -65,10 +67,12 @@ export function guideEnJs(json) { fichier = 'guide'; const u = s => TABLE_CODE(s
 export const greffon = { name: 'traduction', setup(b) {
   b.onLoad({ filter: /[\\/]src[\\/].*\.js$/ }, a => ({ contents: transforme(readFileSync(a.path, 'utf8'), a.path.split(/[\\/]/).pop()), loader: 'js' }));
   b.onLoad({ filter: /guide\.json$/ }, a => ({ contents: guideEnJs(JSON.parse(readFileSync(a.path, 'utf8'))), loader: 'js' })); } };
-export const pageUnites = html => { fichier = 'page.html'; const o = []; for (const m of decoupe(html.replace(/<(style|script)[\s\S]*?<\/\1>/g, ''))) if (typeof m === 'object') o.push(m.id); return o; };
+// Les textes fixes de page.html sont traduits nœud par nœud (voir DEPART) : on les relève donc un par un.
+export const pageUnites = html => { fichier = 'page.html'; const o = []; for (const m of html.slice(html.indexOf('<body')).replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/\/\*[A-Z]+\*\//g, '').matchAll(/aria-label="([^"]+)"|>([^<>]+)</g)) { const t = (m[1] || m[2]).trim(); if (texte(t, true)) o.push(unite(t)); } return o; };
 // Un guillemet droit ajouté par la traduction casserait un attribut HTML : on le remplace par un guillemet courbe.
-const sur = (fr, t) => { let n = 0; return fr.includes('"') || !t.includes('"') ? t : t.replace(/"/g, () => n++ % 2 ? '”' : '“'); };
-export const lireLangue = l => { const d = existsSync(`langues/${l}.json`) ? JSON.parse(readFileSync(`langues/${l}.json`, 'utf8')) : {}; for (const k in d) d[k] = sur(k, d[k]); return d; };
+const Q = { en: ['“', '”'], de: ['«', '»'], es: ['«', '»'], it: ['«', '»'] };
+const sur = (fr, t, l) => { let n = 0; const [o, f] = Q[l]; if (l === 'de') t = t.replace(/ß/g, 'ss'); t = t.replace(/«\s*/g, o).replace(/\s*»/g, f); if (/ · L’Établi$/.test(fr)) t = t.replace(/ · [^·]*$/, ' · L’Établi'); return fr.includes('"') || !t.includes('"') ? t : t.replace(/"/g, () => n++ % 2 ? f : o); };
+export const lireLangue = l => { const d = existsSync(`langues/${l}.json`) ? JSON.parse(readFileSync(`langues/${l}.json`, 'utf8')) : {}; Object.assign(d, JSON.parse(readFileSync('langues/corrections.json', 'utf8'))[l]); for (const k in d) d[k] = sur(k, d[k], l); return d; };
 export const table = d => JSON.stringify([...unites.keys()].map(k => d[k] || k)).replace(/</g, '\\u003c');
 // Placé avant le programme : choisit la langue, définit $t, et traduit les quelques textes fixes de la page.
 export const DEPART = pages => `(()=>{const L=${JSON.stringify(['fr', ...LANGUES])},ok=x=>L.includes(x);let l=new URLSearchParams(location.search).get('lang');if(!ok(l))try{l=JSON.parse(localStorage.getItem('etabli.langue'))}catch{}if(!ok(l))l=(navigator.language||'fr').slice(0,2);if(!ok(l))l='en';const T=JSON.parse(document.getElementById('t-'+l).textContent);globalThis.LANGUE=document.documentElement.lang=l;globalThis.$t=(i,h)=>h?T[i].replace(/\\{(\\d+)\\}/g,(_,n)=>h[n]):T[i];const P=new Map(${JSON.stringify(pages)});const w=document.createTreeWalker(document.body,1);let e;while(e=w.nextNode()){if(e.tagName==='SCRIPT')continue;const a=P.get(e.getAttribute('aria-label'));if(a!=null)e.setAttribute('aria-label',T[a]);for(const n of e.childNodes)if(n.nodeType===3&&P.has(n.data.trim()))n.data=T[P.get(n.data.trim())]}})();`;

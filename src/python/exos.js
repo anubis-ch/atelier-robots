@@ -63,7 +63,7 @@ saisie = "   cobra DORÉ  "
 `, sol: py`
 saisie = "   cobra DORÉ  "
 print(saisie.strip().capitalize())
-`, tests: [['sortie.strip()', 'Rien ne s’affiche. Termine par pr`int(…)`.'], ['sortie.rstrip("\\n") == sortie.strip()', 'Il reste des espaces au bord : utilise `strip()`.'], ['sortie.strip() == "Cobra doré"', 'La première lettre en majuscule, le reste en minuscules : cherche `capitalize()`.'], ['"Cobra" not in code', 'Transforme la saisie, sans réécrire la réponse.']], indice: 'On peut enchaîner les méthodes : texte.`strip()`.`capitalize()`' },
+`, tests: [['sortie.strip()', 'Rien ne s’affiche. Termine par `print(…)`.'], ['sortie.rstrip("\\n") == sortie.strip()', 'Il reste des espaces au bord : utilise `strip()`.'], ['sortie.strip() == "Cobra doré"', 'La première lettre en majuscule, le reste en minuscules : cherche `capitalize()`.'], ['"Cobra" not in code', 'Transforme la saisie, sans réécrire la réponse.']], indice: 'On peut enchaîner les méthodes : `texte.strip().capitalize()`' },
   { id: 'tranche', ch: 5, nom: 'Découper un code', but: 'Dans `ROBOT-2026-CH`, affiche seulement l’année, avec une tranche.', depart: py`
 code_robot = "ROBOT-2026-CH"
 print(code_robot[0:5])
