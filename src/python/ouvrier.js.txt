@@ -1,0 +1,13 @@
+// Tourne à part de la page : un programme bloqué ne fige rien, on arrête l'ouvrier et on en relance un.
+let lance; const fetchVrai = self.fetch;
+self.onmessage = async ({ data: d }) => {
+  if (d.init) { try {
+    self.fetch = u => { u = String(u); if (u.endsWith('.wasm')) return Promise.resolve(new Response(d.wasm, { headers: { 'Content-Type': 'application/wasm' } })); if (u.endsWith('.zip')) return Promise.resolve(new Response(d.stdlib)); return fetchVrai(u); };
+    // Les modules sont créés ici, pas dans la page : Chrome refuse les autres quand la page est un fichier local.
+    const js = t => URL.createObjectURL(new Blob([t], { type: 'text/javascript' }));
+    self.importScripts = () => { throw new TypeError('module'); }; // comme dans un ouvrier « module », le seul que Pyodide accepte
+    const { loadPyodide } = await import(js(d.mjs)), py = await loadPyodide({ indexURL: 'https://python.invalid/', asmURL: js(d.asm), lockFileContents: d.lock, packageBaseUrl: 'https://python.invalid/', env: { HOME: '/home/eleve' } });
+    py.runPython(d.lanceur); lance = py.globals.get('lance'); self.fetch = () => Promise.reject(new Error('hors ligne')); postMessage({ pret: true });
+  } catch (e) { postMessage({ panne: String(e && e.stack || e) }); } return; }
+  try { postMessage({ n: d.n, r: JSON.parse(lance(d.j)) }); } catch (e) { postMessage({ n: d.n, panne: String(e) }); }
+};

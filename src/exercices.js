@@ -1,7 +1,8 @@
 // Images et exercices du guide « Débuter ».
+import { VIR } from './langue.js';
 import { DESSINS, image } from './images.js';
 import { photoDe } from './photos.js';
-const fr = (x, n = 1) => x.toFixed(n).replace('.', ',');
+const fr = (x, n = 1) => x.toFixed(n).replace('.', VIR);
 const bande = l => `<ol class="bande">${l.map(([d, t]) => `<li>${d}<span>${t}</span></li>`).join('')}</ol>`;
 const FIL = ['Pince à 5 mm du bout', 'Tire : le cuivre apparaît', 'Tourne les brins', 'Étame : un peu d’étain dessus', 'Soude les deux fils', 'Glisse la gaine et chauffe'].map((t, i) => [photoDe('gfil' + (i + 1), t), t]);
 const VISSER = bande([['gvis1', 'Pas finie'], ['gvis2', 'Juste : elle touche'], ['gvis3', 'Trop : filet arraché']].map(([k, t]) => [photoDe(k, 'Vis coupée en deux. ' + t), t]));

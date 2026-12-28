@@ -1,3 +1,4 @@
+import { LANGUE, LANGUES, LOC, VOIX, VIR, voix } from './langue.js';
 import css from './style.css';
 import { CARTES, GENRES, broche } from './cartes.js';
 import { PROJETS6 } from './projets.js';
@@ -11,6 +12,7 @@ import { creerMonteur } from './monter.js';
 import { creerLabo } from './labo.js';
 import { creerIA } from './ia.js';
 import { creerEcole } from './ecole.js';
+import { creerPython } from './python/page.js';
 import { ILLUSTRATIONS, brancherGuide } from './exercices.js';
 import PIECES from './pieces.json';
 import { src, serie } from './photos.js';
@@ -41,27 +43,29 @@ const labo = creerLabo({ planche, panneau, outils, rail, garde, texteFr, esc, ro
 const monteur = S && creerMonteur({ S, panneau, outils, scene: scene3d, garde, texteFr, assemblage: ASSEMBLAGE, photosDe, quitter: () => ouvrirRobot() });
 const ouvrirFiche = creerFiche({ fiche, S, garde, texteFr, esc, codeBloc, vign, photosDe, PIECES });
 const ouvrirIA = creerIA({ fiche, garde, texteFr, esc, codeBloc, enregistrer });
+const ouvrirPython = creerPython({ fiche, garde, texteFr, esc });
 const ouvrirEcole = creerEcole({ fiche, garde, texteFr, esc, robots: PROJETS, enregistrer });
 
 /* ---------- navigation ---------- */
 let affiche = null;
 function aller() {
-  const [p, id, onglet] = location.hash.slice(1).split('/'); const n = ['ecole', 'debuter', 'cartes', 'robots', 'labo', 'ia', 'ouverts', 'comparer'].includes(p) ? p : 'ecole';
-  const r = n === 'robots' && (PROJETS.find(r => r.id === id) || projet), garde3d = r && page === 'robots' && affiche === r.id; fiche.onchange = fiche.oninput = fiche.onclick = null; ouvrirIA.arret(); ouvrirEcole.arret();
+  const [p, id, onglet] = location.hash.slice(1).split('/'); const n = ['ecole', 'python', 'debuter', 'cartes', 'robots', 'labo', 'ia', 'ouverts', 'comparer'].includes(p) ? p : 'ecole';
+  const r = n === 'robots' && (PROJETS.find(r => r.id === id) || projet), garde3d = r && page === 'robots' && affiche === r.id; fiche.onchange = fiche.oninput = fiche.onclick = null; ouvrirIA.arret(); ouvrirEcole.arret(); ouvrirPython.arret();
   $$('.haut nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + n)); document.body.dataset.page = page = n;
   if (garde3d) { ouvrirFiche(r, onglet); lexique(); return true; }
-  finirJeu(); monteur?.arret(); panneau.onclick = outils.onclick = null; taire(); bulle.hidden = true; affiche = null; if (S) S.pause = n === 'labo'; planche.hidden = n !== 'labo'; if (n !== 'labo') $('.info-broche').hidden = true; $('#retour').hidden = true;
+  finirJeu(); monteur?.arret(); panneau.onclick = outils.onclick = null; taire(); bulle.hidden = true; affiche = null; if (S) S.pause = n === 'labo' || n === 'python'; planche.hidden = n !== 'labo'; if (n !== 'labo') $('.info-broche').hidden = true; $('#retour').hidden = true;
   if (n === 'cartes') { carte = CARTES.find(c => c.id === id) || carte; ouvrirCarte(); }
   else if (n === 'robots') { projet = r; affiche = r.id; ouvrirRobot(); ouvrirFiche(r, onglet); }
   else if (n === 'labo') { fiche.innerHTML = ''; document.title = 'Labo · L’Établi'; labo.ouvrir(id); }
   else if (n === 'ecole') { rail.innerHTML = ''; ouvrirEcole(id, onglet); }
+  else if (n === 'python') { rail.innerHTML = ''; ouvrirPython(id, onglet); }
   else if (n === 'ia') { document.title = 'IA · L’Établi'; ouvrirIA(id); }
   else if (n === 'debuter') ouvrirGuide(id);
   else if (n === 'ouverts') ouvrirOuverts();
   else ouvrirComparer();
   lexique();
 }
-addEventListener('hashchange', () => { if (/^#ecole\/./.test(location.hash)) { aller(); return; } const garde3d = aller(), o = $('.onglets', fiche); if (garde3d || page === 'ia' && scrollY > 200) { if (o && o.getBoundingClientRect().top < 0) o.scrollIntoView(); } else if (scrollY > 200 && !location.hash.startsWith('#debuter/')) scrollTo(0, 0); });
+addEventListener('hashchange', () => { if (/^#(ecole\/.|python)/.test(location.hash)) { aller(); return; } const garde3d = aller(), o = $('.onglets', fiche); if (garde3d || page === 'ia' && scrollY > 200) { if (o && o.getBoundingClientRect().top < 0) o.scrollIntoView(); } else if (scrollY > 200 && !location.hash.startsWith('#debuter/')) scrollTo(0, 0); });
 const remplirRail = (l, actif, lien, img, sous) => { rail.innerHTML = l.map(o => `<a href="#${lien}/${o.id}"${o === actif ? ' aria-current="true"' : ''}>${img(o)}<span><b>${texteFr(o.nom)}</b><small>${texteFr(sous(o))}</small></span></a>`).join(''); const a = $('[aria-current]', rail); if (a && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = a.offsetLeft - 20; };
 
 /* ---------- cartes ---------- */
@@ -118,7 +122,7 @@ function lancerMontage() {
 }
 
 /* ---------- robots ---------- */
-const chf = n => n.toLocaleString('fr-CH');
+const chf = n => n.toLocaleString(LOC);
 function ouvrirRobot() {
   const p = projet; remplirRail(PROJETS, p, 'robots', r => `<img src="${vign[r.id] || ''}" alt="" width="110" height="85">`, r => r.niveau); montrerRobot(); document.title = `${p.nom} · L’Établi`;
   const total = p.pieces.reduce((s, [, n, x]) => s + n * x, 0), nom = garde.lire('nom', ''), monte = garde.lire('monte', []).includes(p.id), branche = garde.lire('labo', []).includes(p.id);
@@ -144,13 +148,13 @@ function ouvrirGuide(id) {
   rail.innerHTML = ''; document.title = 'Guide · L’Établi';
   fiche.innerHTML = `<section class="intro"><h2>Le guide des gestes</h2><p>Les gestes pour de vrai : outils, soudure, mesures, impression. Pour comprendre l’électronique pas à pas, commence par <a href="#ecole">l’École</a>.</p><nav class="sommaire" aria-label="Dans ce guide">${GUIDE.map(([i, t]) => `<button type="button" data-vers="g-${i}">${t}</button>`).join('')}<button type="button" data-vers="g-lexique">Lexique</button></nav></section>
   ${GUIDE.map(([i, t, h, c]) => `<section class="lecon" id="g-${i}"><h3>${t}</h3>${ILLUSTRATIONS[i]?.avant || ''}${typo(ILLUSTRATIONS[i]?.sansTable ? h.replace(/<div class="defile"><table>.*?<\/table><\/div>/s, '') : h)}${ILLUSTRATIONS[i]?.apres || ''}${c ? codeBloc(c.titre, c.code) : ''}${i === 'servo' ? calcul() : ''}${i === 'imprimer' ? '<p class="actions"><button type="button" class="fort" data-stl="_essai/0">Télécharger la pièce témoin</button></p>' : ''}</section>`).join('')}
-  <section id="g-lexique"><h3>Lexique</h3><dl class="lexique">${Object.entries(MOTS).sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([a, b]) => `<div><dt>${a[0].toUpperCase() + a.slice(1)}</dt><dd>${texteFr(b)}</dd></div>`).join('')}</dl></section>`;
-  const f = $('#calcul'), maj = () => { const g = +f.g.value, cm = +f.cm.value, q = g * cm / 1000, k = marge(f.mo.value, q), [cl, a] = avis(k); $('#vg').textContent = g + ' g'; $('#vcm').textContent = cm + ' cm'; $('#res').innerHTML = `Effort : <b>${q.toFixed(1).replace('.', ',')} kg·cm</b>. Le ${f.mo.value} peut en faire ${MODELES[f.mo.value].couple.toString().replace('.', ',')}. Marge <b class="${cl}">× ${k.toFixed(1).replace('.', ',')}</b>, ${a}.`; }; f.oninput = maj; f.onsubmit = e => e.preventDefault(); maj(); brancherGuide(fiche, garde);
+  <section id="g-lexique"><h3>Lexique</h3><dl class="lexique">${Object.entries(MOTS).sort((a, b) => a[0].localeCompare(b[0], LANGUE)).map(([a, b]) => `<div><dt>${a[0].toUpperCase() + a.slice(1)}</dt><dd>${texteFr(b)}</dd></div>`).join('')}</dl></section>`;
+  const f = $('#calcul'), maj = () => { const g = +f.g.value, cm = +f.cm.value, q = g * cm / 1000, k = marge(f.mo.value, q), [cl, a] = avis(k); $('#vg').textContent = g + ' g'; $('#vcm').textContent = cm + ' cm'; $('#res').innerHTML = `Effort : <b>${q.toFixed(1).replace('.', VIR)} kg·cm</b>. Le ${f.mo.value} peut en faire ${MODELES[f.mo.value].couple.toString().replace('.', VIR)}. Marge <b class="${cl}">× ${k.toFixed(1).replace('.', VIR)}</b>, ${a}.`; }; f.oninput = maj; f.onsubmit = e => e.preventDefault(); maj(); brancherGuide(fiche, garde);
   if (id) requestAnimationFrame(() => document.getElementById('g-' + id)?.scrollIntoView());
 }
 const typo = h => h.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=(V|A|W|mm²?|cm|kg|g|°C|Ω)\b)/g, '$1\u00a0');
 const calcul = () => `<h4>Quel servo pour ton bras ?</h4><p>Multiplie le poids à porter par sa distance à l’axe. Le servo doit pouvoir faire au moins le double.</p><form id="calcul"><label>Poids à porter <output id="vg"></output><input type="range" name="g" min="10" max="1000" step="10" value="150"></label><label>Distance à l’axe <output id="vcm"></output><input type="range" name="cm" min="1" max="40" value="20"></label><label>Servo <select name="mo">${Object.keys(MODELES).map(m => `<option${m === 'MG996R' ? ' selected' : ''}>${m}</option>`).join('')}</select></label><p id="res" role="status"></p></form>
-  <div class="defile"><table><thead><tr><th>Servo</th><th>Couple, kg·cm</th><th>Tension</th><th>Courant bloqué</th><th>Poids</th><th>Pour quoi</th></tr></thead><tbody>${Object.entries(MODELES).map(([k, v]) => `<tr><td>${k}</td><td>${String(v.couple).replace('.', ',')}</td><td>${texteFr(v.volt)}</td><td>≈ ${String(v.pointe).replace('.', ',')} A</td><td>${v.poids} g</td><td>${v.usage}<small>${texteFr(v.note)}</small></td></tr>`).join('')}</tbody></table></div><p class="aide">Valeurs annoncées par les vendeurs, arrondies. Les copies font souvent moins.</p>`;
+  <div class="defile"><table><thead><tr><th>Servo</th><th>Couple, kg·cm</th><th>Tension</th><th>Courant bloqué</th><th>Poids</th><th>Pour quoi</th></tr></thead><tbody>${Object.entries(MODELES).map(([k, v]) => `<tr><td>${k}</td><td>${String(v.couple).replace('.', VIR)}</td><td>${texteFr(v.volt)}</td><td>≈ ${String(v.pointe).replace('.', VIR)} A</td><td>${v.poids} g</td><td>${v.usage}<small>${texteFr(v.note)}</small></td></tr>`).join('')}</tbody></table></div><p class="aide">Valeurs annoncées par les vendeurs, arrondies. Les copies font souvent moins.</p>`;
 function ouvrirOuverts() {
   rail.innerHTML = ''; document.title = 'Projets ouverts · L’Établi'; const n = OUVERTS.reduce((s, g) => s + g[1].length, 0);
   fiche.innerHTML = `<section class="intro"><h2>${n} projets ouverts à suivre</h2><p>Des robots que d’autres construisent et partagent en ce moment. Leurs plans leur appartiennent : lis la licence avant de copier ou de vendre.</p><p class="aide">Dates, licences et prix relevés le 28 décembre 2026. Les prix sont ceux annoncés par les auteurs, souvent sans l’imprimante ni les frais de port.</p></section>${OUVERTS.map(([g, l]) => `<section><h3>${g}</h3><div class="defile"><table class="ouverts"><thead><tr><th>Projet</th><th>Ce que c’est</th><th>Coût annoncé</th><th>Niveau</th><th>Mis à jour</th><th>Licence</th></tr></thead><tbody>${l.map(([a, b, c, d, e, u, k]) => `<tr><td><a href="${u}" target="_blank" rel="noopener">${esc(a)}</a></td><td>${texteFr(b)}</td><td>${texteFr(c)}</td><td>${k}</td><td>${d.slice(5)}.${d.slice(0, 4)}</td><td>${esc(e)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')}`;
@@ -169,7 +173,7 @@ let fin = 0;
 function taire() { clearTimeout(fin); window.speechSynthesis?.cancel(); dit.hidden = true; if (S?.etat) S.etat.parle = false; }
 function dire(t) {
   dit.textContent = t; dit.hidden = false; S.etat.parle = true; const e = S.etat; const stop = () => { clearTimeout(fin); e.parle = false; fin = setTimeout(() => dit.hidden = true, 1800); }; fin = setTimeout(stop, 1200 + t.length * 75);
-  if (muet || !window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; const v = speechSynthesis.getVoices().filter(v => v.lang.startsWith('fr')); u.voice = v.find(v => v.lang === 'fr-CH') || v[0] || null; u.pitch = { lueur: .9, bouille: 1.2, luma: 1.1, roulo: 1.4, pince: .7, quatro: 1.6 }[projet.id]; u.rate = 1.03; u.onend = () => e === S.etat && e.parle && dit.textContent === t && stop(); speechSynthesis.speak(u);
+  if (muet || !window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang = VOIX; u.voice = voix(); u.pitch = { lueur: .9, bouille: 1.2, luma: 1.1, roulo: 1.4, pince: .7, quatro: 1.6 }[projet.id]; u.rate = 1.03; u.onend = () => e === S.etat && e.parle && dit.textContent === t && stop(); speechSynthesis.speak(u);
 }
 
 /* ---------- comparer ---------- */
@@ -179,5 +183,8 @@ function ouvrirComparer() {
   <p class="robot">Un robot qui parle et qui bouge utilise les deux premières : le Raspberry Pi pense, l’ESP32 agit. Si le Pi se bloque, l’ESP32 peut encore freiner.</p>
   <div class="defile"><table class="comp"><thead><tr><th>Carte</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${CARTES.map(c => `<tr><th><a href="#cartes/${c.id}">${texteFr(c.nom)}</a></th>${cols.map(k => `<td>${texteFr(c.specs[k[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="aide">Prix estimés. Jamais de 5 V sur une broche d’une carte en 3,3 V.</p>`;
 }
+/* ---------- langue ---------- */
+const choixLangue = $('#langue'); choixLangue.innerHTML = LANGUES.map(([c, n]) => `<option value="${c}"${c === LANGUE ? ' selected' : ''}>${n}</option>`).join('');
+choixLangue.onchange = () => { garde.ecrire('langue', choixLangue.value); const u = new URL(location.href); u.searchParams.delete('lang'); if (u.href === location.href) location.reload(); else location.replace(u); };
 aller();
 window.__etabli = { S, labo, monteur, aller };

@@ -1,50 +1,105 @@
 # L'Établi
 
-**[Ouvrir le site](https://anubis-ch.github.io/atelier-robots/)** (open the website)
+**[Ouvrir le site](https://anubis-ch.github.io/atelier-robots/)** · **[Read this in English](README.en.md)**
 
-> **In English:** L'Établi ("The Workbench") is a free, offline website that teaches robotics to complete beginners. It includes 15 robot plans with parts lists, 3D-printable STL files, wiring and code, plus a wiring lab that explains your mistakes, 3D assembly and hands-on AI exercises. [Open it online](https://anubis-ch.github.io/atelier-robots/), or download `index.html` to use it offline: nothing to install. The site is in French. The plans are a first version and have not been built on real hardware yet. MIT licence: use it, change it, share it.
+L'Établi est un site gratuit pour apprendre l'électronique, Python et la robotique en partant de zéro. On y joue, on branche, on se trompe, et le site explique pourquoi. À la fin, il y a quinze robots à construire pour de vrai.
 
-Quinze robots à construire soi-même, expliqués à quelqu'un qui n'a jamais soudé.
+Le site existe en français, anglais, allemand, espagnol et italien. Il marche sans Internet, sans compte et sans publicité. Rien n'est envoyé : ta progression reste dans ton navigateur.
 
-Ouvre [le site en ligne](https://anubis-ch.github.io/atelier-robots/), ou télécharge `L'Établi.html` et ouvre-le d'un double-clic. Rien à installer, et le fichier téléchargé marche sans Internet.
+## Par où commencer
 
-- **Débuter** : électricité, soudure, multimètre, servos, premier programme, impression 3D, lexique.
-- **Robots** : quinze plans, à monter en 3D pièce par pièce, avec pièces, fichiers STL, servos, câblage, montage, code et pannes.
-- **Labo** : 24 câblages à faire soi-même (9 leçons, 15 robots), avec messages d'erreur, multimètre et pannes à trouver.
-- **IA** : des exercices où la machine apprend dans la page, et dix projets pour améliorer l'IA d'un robot.
-- **Cartes** : neuf cartes en 3D, leurs broches, un quiz et un assemblage.
+1. **École**, si tu n'as jamais touché un fil.
+2. **Python**, pour apprendre à programmer.
+3. **Labo**, pour t'entraîner à brancher sans rien brûler.
+4. **Robots**, pour choisir le tien et l'acheter pièce par pièce.
+
+## Ce que fait le logiciel
+
+### École : trente leçons animées
+De la première pile au robot complet, dans l'ordre. Chaque leçon a une animation à manipuler, un petit jeu, des questions corrigées et un exemple de la vie réelle. On y fait circuler les électrons, on règle une résistance, on lit un bouton ou un capteur, on fait tourner un moteur, puis on programme avec des blocs. Un lien mène au câblage du Labo qui correspond. Un diplôme attend à la fin.
+
+### Python : le grand guide, avec un vrai Python dans la page
+- **41 chapitres**, de la première ligne à un vrai logiciel Windows : variables, listes, conditions, boucles, fonctions, fichiers, tests, classes, bases de données, fenêtres, statistiques.
+- **215 programmes à lancer dans la page.** On peut les modifier sans rien installer. C'est le vrai Python 3.14, pas une imitation.
+- **Le pas à pas.** On avance ligne par ligne et on voit les variables changer, comme dans la mémoire de l'ordinateur.
+- **Les erreurs expliquées.** Le message anglais de Python devient une phrase simple : la ligne fautive, la cause, ce qu'il faut faire. Une boucle sans fin est arrêtée toute seule.
+- **43 exercices corrigés automatiquement**, dont plusieurs programmes à réparer. Le correcteur essaie ton programme avec plusieurs valeurs et dit ce qui ne va pas : « 20 n'est pas moins de 20 », « il manque un espace », « la fonction affiche mais ne renvoie rien ». Il y a un indice, puis une solution.
+- **8 animations** : types, découpe d'un texte, listes, aiguillage du `if`, sauts de `range`, machine à fonctions, lecture d'une erreur, ordre des lignes.
+- 93 questions, 67 exercices du guide avec leur corrigé, et un glossaire de 129 mots.
+
+### Labo : brancher sans danger
+24 câblages à faire soi-même : 9 leçons et 15 robots. On tire les fils d'une broche à l'autre, on allume, et le site calcule le courant. Il signale le court-circuit, la tension trop forte, la polarité inversée, la masse oubliée ou l'alimentation trop faible, et propose une correction. Il y a aussi un multimètre et des pannes à trouver.
+
+### Robots : quinze plans
+Lampe qui parle, robot à roues, bras, bras de précision, quadrupède, serre automatique, et d'autres. Chaque robot a :
+- son montage en 3D, pièce par pièce, et l'essai de ses moteurs ;
+- sa liste d'achats avec des prix estimés ;
+- ses fichiers STL pour l'imprimante 3D ;
+- son câblage, son code et la liste des pannes courantes.
+
+### IA : la machine apprend devant toi
+Des exercices où l'on entraîne une petite intelligence artificielle dans la page, puis dix projets pour améliorer celle d'un robot.
+
+### Et aussi
+- **Guide** : les gestes. Outils, soudure, multimètre, servos, impression 3D, lexique.
+- **Cartes** : neuf cartes électroniques en 3D, leurs broches, un quiz et un assemblage.
 - **Projets ouverts** : 25 robots que d'autres construisent et partagent.
 - **Comparer** : quelle carte pour quoi.
 
-## État du projet
+## Utiliser le site sans Internet
 
-Les plans sont une première version. Les pièces 3D ont été contrôlées par ordinateur, pas encore imprimées. Les programmes n'ont pas encore tourné sur de vrais robots. Le labo calcule une électricité simplifiée : il apprend les bons réflexes, il ne remplace pas le multimètre. Les prix sont des estimations en francs suisses.
+Sur la page du projet, clique sur **Code**, puis **Download ZIP**. Décompresse le dossier et ouvre `L'Établi.html` d'un double-clic. Garde `python-moteur.js` à côté : c'est lui qui contient Python.
+
+Il faut un navigateur récent : Edge, Chrome ou Firefox.
+
+## Ce qu'il faut savoir
+
+- **Les robots n'ont pas encore été construits.** Les pièces 3D ont été contrôlées par ordinateur, pas imprimées. Les programmes n'ont pas tourné sur de vrais robots.
+- **Le labo simplifie l'électricité.** Il apprend les bons réflexes, il ne remplace pas le multimètre.
+- **Les traductions ont été faites par une intelligence artificielle**, puis contrôlées par sondage. Le code des exemples reste en français. Une phrase bizarre ? Ouvre une « issue ».
+- **13 programmes du guide ne se lancent que sur un ordinateur** : ils ouvrent une fenêtre Windows, utilisent Internet ou ont besoin d'un fichier à toi.
+- **Les prix sont des estimations** en francs suisses.
 
 Les batteries, le fer à souder et les moteurs peuvent blesser ou provoquer un incendie. Tu construis sous ta propre responsabilité.
 
-## Modifier
+## Modifier le projet
+
+Il faut [Node.js](https://nodejs.org).
 
     npm install
-    npm run pieces       # refait les STL dans impression-3d/
     npm run construire   # refait la page
+    npm run pieces       # refait les STL dans impression-3d/
+    npm run moteur       # refait python-moteur.js
+    npm test             # vérifie les leçons, les câblages et les programmes Python
 
 | Fichier | Contenu |
 | --- | --- |
-| `src/projets.js`, `src/projets2.js` | Les robots : textes, achats, câblage, code |
-| `src/montages.js` | Cotes, servos, montage et pannes des six premiers |
-| `src/missions.js` | Les 24 câblages du labo |
-| `src/composants.js` | Les composants : dessin, broches, comportement électrique |
-| `src/electricite.js`, `src/labo.js` | Le calcul du courant, puis l'écran du labo |
-| `src/assemblage.js`, `src/monter.js` | L'ordre des pièces, le montage 3D et l'essai des moteurs |
-| `src/ia.js`, `src/exercices.js` | Les exercices d'IA, d'électricité et de soudure |
-| `src/fiche.js`, `src/images.js` | La page d'un robot et ses images |
-| `src/photos/`, `rendus/` | Les images du site, et de quoi les recalculer dans Blender |
-| `src/guide.js` | Le guide, le lexique et la galerie |
+| `src/ecole.js`, `src/lecons.js`, `src/anims.js`, `src/blocs.js` | L'École : pages, textes, animations, programmation par blocs |
+| `src/python/guide.json` | Le texte du guide Python |
+| `src/python/exos.js` | Les exercices corrigés : consigne, départ, solution, contrôles |
+| `src/python/erreurs.js` | L'explication des erreurs de Python |
+| `src/python/page.js`, `src/python/anims-py.js` | L'éditeur, le pas à pas, le correcteur, les animations |
+| `src/python/lanceur.py`, `src/python/moteur.js` | Ce qui lance les programmes dans la page |
+| `src/missions.js`, `src/composants.js`, `src/electricite.js`, `src/labo.js` | Le labo : câblages, composants, calcul du courant, écran |
+| `src/projets.js`, `src/projets2.js`, `src/montages.js` | Les robots : textes, achats, câblage, code, cotes |
+| `src/assemblage.js`, `src/monter.js`, `src/robots3d.js`, `src/modeles.js` | La 3D |
+| `src/ia.js`, `src/exercices.js`, `src/guide.js` | L'IA, les exercices du guide, le lexique, la galerie |
 | `pieces.mjs` | Les pièces à imprimer, dessinées par des cotes |
-| `src/robots3d.js`, `src/modeles.js` | Les robots et les cartes en 3D |
+| `src/photos/`, `rendus/` | Les images, et de quoi les recalculer dans Blender |
+| `langues/`, `traduction.mjs` | Les traductions |
+| `tests/` | Les contrôles automatiques |
+
+### Corriger ou ajouter une langue
+
+Le code est écrit en français. À la construction, chaque phrase visible est remplacée par sa traduction, prise dans `langues/en.json`, `de.json`, `es.json` ou `it.json`. Pour corriger une phrase, change-la dans ce fichier et relance `npm run construire`. Une phrase absente s'affiche en français.
+
+Pour traduire de nouveaux textes avec un modèle local ([LM Studio](https://lmstudio.ai)) :
+
+    node langues/extraire.mjs unites.json
+    python langues/traduire.py unites.json en,de,es,it
 
 ## Droits
 
-Textes, dessins, modèles 3D et code de ce dossier sont originaux. Ils sont sous [licence MIT](LICENSE) : tu peux les utiliser, les modifier, les partager et même les vendre, à condition de garder le texte de la licence avec ta copie. Cela vaut aussi pour les images et les fichiers STL.
+Textes, dessins, modèles 3D et code de ce dossier sont originaux. Ils sont sous [licence MIT](LICENSE) : tu peux les utiliser, les modifier, les partager et même les vendre, à condition de garder le texte de la licence avec ta copie. Cela vaut aussi pour le guide Python, les images et les fichiers STL.
 
-Les images sont des rendus 3D faits pour ce projet, pas des photos : une pièce achetée peut avoir une autre couleur ou un autre brochage. Les composants d'autres auteurs sont dans `MENTIONS-TIERS.md`. Les projets cités dans la galerie appartiennent à leurs auteurs : ils sont liés, jamais copiés. Les noms de marques servent seulement à désigner les produits.
+Les images des composants sont des rendus 3D faits pour ce projet, pas des photos : une pièce achetée peut avoir une autre couleur ou un autre brochage. Les composants d'autres auteurs, dont Python et three.js, sont dans [MENTIONS-TIERS.md](MENTIONS-TIERS.md). Les projets cités dans la galerie appartiennent à leurs auteurs : ils sont liés, jamais copiés. Les noms de marques servent seulement à désigner les produits.

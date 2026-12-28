@@ -29,11 +29,18 @@ THE SOFTWARE.
 
 ```
 
+## Pyodide et Python
+
+`python-moteur.js` contient Pyodide 314.0.8, qui fait tourner Python 3.14 dans le navigateur. Seul changement : l'adresse du fichier `pyodide.asm.mjs`.
+
+- Pyodide : licence MPL 2.0, https://www.mozilla.org/MPL/2.0/. Code source : https://github.com/pyodide/pyodide
+- CPython : licence PSF, https://docs.python.org/3/license.html. Copyright © Python Software Foundation.
+
 ## Poly Haven
 
 Le bois de la table (`oak_veneer_01`) et l'éclairage (`studio_small_09`) visibles dans les images. Licence CC0. https://polyhaven.com
 
 ## Outils de fabrication, non inclus dans la page
 
-- esbuild, licence MIT
+- esbuild et acorn, licence MIT
 - manifold-3d, licence Apache 2.0
