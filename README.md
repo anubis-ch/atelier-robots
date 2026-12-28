@@ -41,6 +41,6 @@ Les batteries, le fer à souder et les moteurs peuvent blesser ou provoquer un i
 
 ## Droits
 
-Textes, dessins, modèles 3D et code de ce dossier sont originaux. Aucune licence n'est accordée pour le moment : sans fichier `LICENSE`, personne n'a le droit de les réutiliser.
+Textes, dessins, modèles 3D et code de ce dossier sont originaux. Ils sont sous [licence MIT](LICENSE) : tu peux les utiliser, les modifier, les partager et même les vendre, à condition de garder le texte de la licence avec ta copie. Cela vaut aussi pour les images et les fichiers STL.
 
 Les images sont des rendus 3D faits pour ce projet, pas des photos : une pièce achetée peut avoir une autre couleur ou un autre brochage. Les composants d'autres auteurs sont dans `MENTIONS-TIERS.md`. Les projets cités dans la galerie appartiennent à leurs auteurs : ils sont liés, jamais copiés. Les noms de marques servent seulement à désigner les produits.

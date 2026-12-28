@@ -1,1 +1,1 @@
-{"name":"atelier-robots","version":"3.1.0","private":true,"type":"module","scripts":{"pieces":"node pieces.mjs","construire":"node construire.mjs"},"dependencies":{"esbuild":"^0.28.2","three":"^0.188.0"},"devDependencies":{"manifold-3d":"^4.0.0"}}
+{"name":"atelier-robots","version":"3.1.0","private":true,"license":"MIT","type":"module","scripts":{"pieces":"node pieces.mjs","construire":"node construire.mjs"},"dependencies":{"esbuild":"^0.28.2","three":"^0.188.0"},"devDependencies":{"manifold-3d":"^4.0.0"}}
