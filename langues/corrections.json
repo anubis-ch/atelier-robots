@@ -165,7 +165,8 @@
 "Jeu de 0,8 mm autour du globe": "0.8 mm gap around the globe",
 "Tous les servos derrière": "All the servos at the back",
 "Tige M2, 35 à 50 mm": "M2 rod, 35 to 50 mm",
-"Affiche la couleur : `bleu`.": "Display the colour: `bleu`."
+"Affiche la couleur : `bleu`.": "Display the colour: `bleu`.",
+"<b>M3 × 10</b> veut dire : 3 mm de diamètre, 10 mm de long.": "<b>M3 × 10</b> means: 3 mm in diameter, 10 mm long."
 },
 "de": {
 "Tu connais cette carte par cœur.": "Du kennst dieses Board auswendig.",
@@ -743,7 +744,8 @@
 "Le signe {0} ferme quelque chose qui n’était pas ouvert.": "Das Zeichen {0} schliesst etwas, das nicht geöffnet war.",
 "Le programme ne s’arrête jamais. Il doit afficher 1, 2 et 3.": "Das Programm hört nie auf. Es soll 1, 2 und 3 anzeigen.",
 "Redemande tant que la réponse n’est pas un entier, puis affiche : `Enfin : 7`": "Frage so lange nach, bis die Antwort eine ganze Zahl ist, und zeige dann: `Enfin : 7`",
-"Affiche la couleur : `bleu`.": "Zeige die Farbe an: `bleu`."
+"Affiche la couleur : `bleu`.": "Zeige die Farbe an: `bleu`.",
+"<b>M3 × 10</b> veut dire : 3 mm de diamètre, 10 mm de long.": "<b>M3 × 10</b> bedeutet: 3 mm Durchmesser, 10 mm lang."
 },
 "es": {
 "Tu connais cette carte par cœur.": "Te sabes esta placa de memoria.",
@@ -1219,7 +1221,8 @@
 "1 à 16 Go": "De 1 a 16 GB",
 "≈ 105 à 120 (4 Go)": "≈ 105 a 120 (4 GB)",
 "Instruction lancée dans le terminal. Elle peut appeler un programme suivi d’arguments, comme `py` `bonjour.py`. La commande terminal et la ligne de code Python répondent à des interpréteurs différents.": "Instrucción que se lanza en el terminal. Puede llamar a un programa seguido de argumentos, como `py` `bonjour.py`. La orden del terminal y la línea de código Python responden a intérpretes distintos.",
-"Redemande tant que la réponse n’est pas un entier, puis affiche : `Enfin : 7`": "Vuelve a preguntar mientras la respuesta no sea un entero y luego muestra: `Enfin : 7`"
+"Redemande tant que la réponse n’est pas un entier, puis affiche : `Enfin : 7`": "Vuelve a preguntar mientras la respuesta no sea un entero y luego muestra: `Enfin : 7`",
+"<b>M3 × 10</b> veut dire : 3 mm de diamètre, 10 mm de long.": "<b>M3 × 10</b> significa: 3 mm de diámetro, 10 mm de largo."
 },
 "it": {
 "Tu connais cette carte par cœur.": "Conosci questa scheda a memoria.",
@@ -1371,6 +1374,7 @@
 "{0} sur une broche dorée, puis sur une autre. Un fil se pose.": "{0} su un pin dorato, poi su un altro. Compare un filo.",
 "Clique": "Clicca",
 "★ Une étoile de gagnée !": "★ Hai vinto una stella!",
-"Les majuscules comptent : digitalWrite et DigitalWrite ne sont pas le même mot. Quand la carte refuse le programme, lis le numéro de ligne du message.": "Le maiuscole contano: digitalWrite e DigitalWrite non sono la stessa parola. Quando la scheda rifiuta il programma, leggi il numero di riga del messaggio."
+"Les majuscules comptent : digitalWrite et DigitalWrite ne sont pas le même mot. Quand la carte refuse le programme, lis le numéro de ligne du message.": "Le maiuscole contano: digitalWrite e DigitalWrite non sono la stessa parola. Quando la scheda rifiuta il programma, leggi il numero di riga del messaggio.",
+"<b>M3 × 10</b> veut dire : 3 mm de diamètre, 10 mm de long.": "<b>M3 × 10</b> significa: 3 mm di diametro, 10 mm di lunghezza."
 }
 }

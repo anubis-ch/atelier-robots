@@ -192,6 +192,7 @@ Jeu de 0,8 mm autour du globe|0.8 mm gap around the globe
 Tous les servos derrière|All the servos at the back
 Tige M2, 35 à 50 mm|M2 rod, 35 to 50 mm
 Affiche la couleur : `bleu`.|Display the colour: `bleu`.
+<b>M3 × 10</b> veut dire : 3 mm de diamètre, 10 mm de long.|<b>M3 × 10</b> means: 3 mm in diameter, 10 mm long.
 '''
 SEUL['de'] = r'''
 Vue|Ansicht
@@ -620,6 +621,7 @@ Le signe {0} ferme quelque chose qui n’était pas ouvert.|Das Zeichen {0} schl
 Le programme ne s’arrête jamais. Il doit afficher 1, 2 et 3.|Das Programm hört nie auf. Es soll 1, 2 und 3 anzeigen.
 Redemande tant que la réponse n’est pas un entier, puis affiche : `Enfin : 7`|Frage so lange nach, bis die Antwort eine ganze Zahl ist, und zeige dann: `Enfin : 7`
 Affiche la couleur : `bleu`.|Zeige die Farbe an: `bleu`.
+<b>M3 × 10</b> veut dire : 3 mm de diamètre, 10 mm de long.|<b>M3 × 10</b> bedeutet: 3 mm Durchmesser, 10 mm lang.
 '''
 SEUL['es'] = r'''
 Labo · L’Établi|Laboratorio · L’Établi
@@ -946,6 +948,10 @@ Entraxe 21 × 12,5 mm|Distancia entre ejes 21 × 12,5 mm
 ≈ 105 à 120 (4 Go)|≈ 105 a 120 (4 GB)
 Instruction lancée dans le terminal. Elle peut appeler un programme suivi d’arguments, comme `py` `bonjour.py`. La commande terminal et la ligne de code Python répondent à des interpréteurs différents.|Instrucción que se lanza en el terminal. Puede llamar a un programa seguido de argumentos, como `py` `bonjour.py`. La orden del terminal y la línea de código Python responden a intérpretes distintos.
 Redemande tant que la réponse n’est pas un entier, puis affiche : `Enfin : 7`|Vuelve a preguntar mientras la respuesta no sea un entero y luego muestra: `Enfin : 7`
+<b>M3 × 10</b> veut dire : 3 mm de diamètre, 10 mm de long.|<b>M3 × 10</b> significa: 3 mm de diámetro, 10 mm de largo.
+'''
+SEUL['it'] = r'''
+<b>M3 × 10</b> veut dire : 3 mm de diamètre, 10 mm de long.|<b>M3 × 10</b> significa: 3 mm di diametro, 10 mm di lunghezza.
 '''
 for l, bloc in SEUL.items():
     for x in bloc.strip().split('\n'):

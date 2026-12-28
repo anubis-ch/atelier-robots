@@ -13,7 +13,7 @@ const VIDES = /^[\w. =]+\([^)]*\);$|^le la les un une des|^\d+ \d+px |^[A-Z0-9+\
 export function texte(t, html) {
   if (VIDES.test(t.trim())) return false;
   if (SEULS[fichier]?.includes(t.trim())) return true; const s = t.replace(TROU, ' ').replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ').trim(); if (/^\d+,\d+\s?(V|A|mA|W|s|kg|mm|cm|GHz)$/.test(s)) return true; if (!/\p{L}{2}/u.test(s) || JAMAIS.has(s)) return false; if (force && !/[;(){}=]/.test(s)) return true;
-  if (/^\s*[.#[][\w-]|=>|^[Mm]-?\d|rgba?\(|url\(|^https?:|^data:|translate\(|rotate\(|scale\(|!important|^\w+\/[\w.+-]+$|sans-serif|^\(|^#ecole/.test(s) && !/\p{L}{3,}\s\p{L}{2,}\s\p{L}{2,}/u.test(s)) return false;
+  if (/^\s*[.#[][\w-]|=>|^[Mm]-?\d|rgba?\(|url\(|^https?:|^data:|translate\(|rotate\(|scale\(|!important|^\w+\/[\w.+-]+$|sans-serif|^\(|^#ecole/.test(s) && !/\p{L}{3,}\s\p{L}{2,}\s\p{L}{2,}|veut dire/u.test(s)) return false;
   if (CODE(t) || /digital(Read|Write)\(|^(lumiere|distance) <|\bint i\b|while \(true\)|\} else|\.stl$|^[\w-]+="[^"]*("|$)|_blank/.test(s)) return false;
   if (SEULS[fichier]?.includes(s)) return true;
   if (/^[\w.\-/:%~+@=,]+$/.test(s)) { if (html && /^[a-z]{3,}$/.test(s)) return true; if (/^[A-Z][a-z]{2,}$/.test(s)) return true; if (/^[a-z]{3,}$/.test(s)) refus.add(s); return false; }
@@ -73,7 +73,8 @@ export const pageUnites = html => { fichier = 'page.html'; const o = []; for (co
 const Q = { en: ['“', '”'], de: ['«', '»'], es: ['«', '»'], it: ['«', '»'] };
 // Une carte électronique n'est pas une carte à jouer : le mot remplacé garde son genre, la phrase reste juste.
 const CARTE = { de: [/(?<![-\w])Karte(n?)\b/g, 'Platine$1'], en: [/(?<!SD |[-\w])([Cc])ard(s?)\b/g, (_, c, s) => (c === 'C' ? 'B' : 'b') + 'oard' + s], es: [/(?<![-\w])([Tt])arjeta(s?)\b(?! (?:micro)?SD| de memoria)/g, (_, c, s) => (c === 'T' ? 'P' : 'p') + 'laca' + s] };
-const sur = (fr, t, l) => { let n = 0; const [o, f] = Q[l]; if (CARTE[l] && /\bcartes?\b/i.test(fr) && !/carte (mémoire|bancaire)/i.test(fr)) t = t.replace(...CARTE[l]); if (l === 'de') t = t.replace(/ß/g, 'ss'); t = t.replace(/«\s*/g, o).replace(/\s*»/g, f); if (/ · L’Établi$/.test(fr)) t = t.replace(/ · [^·]*$/, ' · L’Établi'); return fr.includes('"') || !t.includes('"') ? t : t.replace(/"/g, () => n++ % 2 ? f : o); };
+const sur = (fr, t, l) => { let n = 0; const [o, f] = Q[l]; t = t.split('`').map((x, i) => i % 2 ? x : x.replace(/([\p{L}\d)}”»>])[ \u00a0\u202f]([?!;:])(?=\s|$|<)/gu, '$1$2')).join('`'); // pas d’espace avant ? ! : ; hors du français
+  if (CARTE[l] && /\bcartes?\b/i.test(fr) && !/carte (mémoire|bancaire)/i.test(fr)) t = t.replace(...CARTE[l]); if (l === 'de') t = t.replace(/ß/g, 'ss'); t = t.replace(/«\s*/g, o).replace(/\s*»/g, f); if (/ · L’Établi$/.test(fr)) t = t.replace(/ · [^·]*$/, ' · L’Établi'); return fr.includes('"') || !t.includes('"') ? t : t.replace(/"/g, () => n++ % 2 ? f : o); };
 export const lireLangue = l => { const d = existsSync(`langues/${l}.json`) ? JSON.parse(readFileSync(`langues/${l}.json`, 'utf8')) : {}; Object.assign(d, JSON.parse(readFileSync('langues/corrections.json', 'utf8'))[l]); for (const k in d) d[k] = sur(k, d[k], l); return d; };
 export const table = d => JSON.stringify([...unites.keys()].map(k => d[k] || k)).replace(/</g, '\\u003c');
 // Placé avant le programme : choisit la langue, définit $t, et traduit les quelques textes fixes de la page.
