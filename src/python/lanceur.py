@@ -21,7 +21,7 @@ def _valeur(v, prof=0):
     if isinstance(v, dict): return [t, [[court(a), court(b)] for a, b in list(v.items())[:10]], len(v)]
     if isinstance(v, (set, frozenset)): return ['set', sorted(court(x) for x in v)[:14], len(v)]
     return [t, court(v)]
-def _variables(d): return {k: _valeur(v) for k, v in list(d.items()) if not k.startswith('_') and not isinstance(v, types.ModuleType)}
+def _variables(d): return {k: _valeur(v) for k, v in list(d.items()) if not k.startswith('_') and not isinstance(v, types.ModuleType) and getattr(v, '__module__', '') != 'robot'}
 def _range(fichiers):
     os.chdir('/'); shutil.rmtree(DOSSIER, ignore_errors=True); os.makedirs(DOSSIER); os.chdir(DOSSIER)
     if DOSSIER not in sys.path: sys.path.insert(0, DOSSIER)
@@ -66,6 +66,8 @@ def _execute(code, entrees, graine, trace=False):
         sys.stdout, sys.stderr = so, se; builtins.input = _vrai_input; time.sleep = dort; sys.modules['__main__'] = ancien
     r['sortie'] = sortie.getvalue(); r['restant'] = len(reste)
     if trace: r['pas'] = pas
+    rob = sys.modules.get('robot')
+    if hasattr(rob, '_bilan'): r['robot'] = rob._bilan()
     return r, g
 def lance(j):
     d = json.loads(j); _range(d.get('fichiers')); code = d['code'].replace('\r\n', '\n').replace('\u00a0', ' ')

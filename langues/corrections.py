@@ -1405,4 +1405,9 @@ Le plus spectaculaire, et le plus long à régler. À garder pour la fin.|Il pi�
 for l, bloc in SEUL.items():
     for x in bloc.strip().split('\n'):
         f, v = x.split('|'); R[l][f] = v
+# Les nouveautés, une ligne par texte : français|anglais|allemand|espagnol|italien (rangées par ajouter.py)
+for x in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ajouts.txt'), encoding='utf8').read().split('\n'):
+    if x:
+        f, *v = x.split('|')
+        for l, t in zip(('en', 'de', 'es', 'it'), v): R[l][f] = t
 json.dump(R, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'corrections.json'), 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=0); print(len(R['en']), 'corrections')

@@ -13,8 +13,11 @@ import { creerLabo } from './labo.js';
 import { creerIA } from './ia.js';
 import { creerEcole } from './ecole.js';
 import { creerPython } from './python/page.js';
+import { creerPremier } from './premier.js';
+import { creerPannes } from './pannes.js';
+import { monterMascotte, sonActif, changeSon, son } from './mascotte.js';
 import { ILLUSTRATIONS, brancherGuide } from './exercices.js';
-import PIECES from './pieces.json';
+import PIECES, { stlDe } from 'virtuel:pieces';
 import { src, serie } from './photos.js';
 const apercu = c => `<img src="${src('carte-' + c.id)}" alt="" width="110" height="83">`;
 import { creerScene } from './scene.js';
@@ -30,7 +33,7 @@ const melange = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 
 const scene3d = $('#scene'); let S;
 try { S = creerScene(scene3d); } catch (e) { scene3d.innerHTML = '<p class="sans3d">Ton navigateur n’affiche pas la 3D. Active l’accélération matérielle, ou essaie Edge, Chrome ou Firefox. Les fiches restent lisibles plus bas.</p>'; }
-const vign = Object.fromEntries(PROJETS.map(p => [p.id, src('mini-' + p.id)]));
+const vign = Object.fromEntries(PROJETS.map(p => [p.id, src('mini-' + p.id)])); vign.premier = src('mini-coucou');
 let page = '', carte = CARTES[0], projet = PROJETS.find(p => p.id === 'luma'), jeu = null, choisi = null, muet = garde.lire('muet', false);
 const panneau = $('#panneau'), fiche = $('#fiche'), rail = $('#rail'), outils = $('#outils'), bulle = $('#bulle'), dit = $('#dit');
 
@@ -45,27 +48,30 @@ const ouvrirFiche = creerFiche({ fiche, S, garde, texteFr, esc, codeBloc, vign, 
 const ouvrirIA = creerIA({ fiche, garde, texteFr, esc, codeBloc, enregistrer });
 const ouvrirPython = creerPython({ fiche, garde, texteFr, esc });
 const ouvrirEcole = creerEcole({ fiche, garde, texteFr, esc, robots: PROJETS, enregistrer });
+const ouvrirPremier = creerPremier({ fiche, garde, texteFr, codeBloc }), ouvrirPanne = creerPannes({ fiche, texteFr });
 
 /* ---------- navigation ---------- */
 let affiche = null;
 function aller() {
-  const [p, id, onglet] = location.hash.slice(1).split('/'); const n = ['ecole', 'python', 'debuter', 'cartes', 'robots', 'labo', 'ia', 'ouverts', 'comparer'].includes(p) ? p : 'ecole';
-  const r = n === 'robots' && (PROJETS.find(r => r.id === id) || projet), garde3d = r && page === 'robots' && affiche === r.id; fiche.onchange = fiche.oninput = fiche.onclick = null; ouvrirIA.arret(); ouvrirEcole.arret(); ouvrirPython.arret();
+  const [p, id, onglet] = location.hash.slice(1).split('/'); const n = ['ecole', 'python', 'debuter', 'cartes', 'robots', 'labo', 'ia', 'ouverts', 'comparer', 'premier', 'panne'].includes(p) ? p : 'ecole';
+  const r = n === 'robots' && (PROJETS.find(r => r.id === id) || projet), garde3d = r && page === 'robots' && affiche === r.id; fiche.onchange = fiche.oninput = fiche.onclick = fiche.onkeydown = null; ouvrirIA.arret(); ouvrirEcole.arret(); ouvrirPython.arret();
   $$('.haut nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + n)); document.body.dataset.page = page = n;
   if (garde3d) { ouvrirFiche(r, onglet); lexique(); return true; }
-  finirJeu(); monteur?.arret(); panneau.onclick = outils.onclick = null; taire(); bulle.hidden = true; affiche = null; if (S) S.pause = n === 'labo' || n === 'python'; planche.hidden = n !== 'labo'; if (n !== 'labo') $('.info-broche').hidden = true; $('#retour').hidden = true;
+  finirJeu(); monteur?.arret(); panneau.onclick = outils.onclick = null; taire(); bulle.hidden = true; affiche = null; if (S) S.pause = !['robots', 'cartes'].includes(n); planche.hidden = n !== 'labo'; if (n !== 'labo') $('.info-broche').hidden = true; $('#retour').hidden = true;
   if (n === 'cartes') { carte = CARTES.find(c => c.id === id) || carte; ouvrirCarte(); }
   else if (n === 'robots') { projet = r; affiche = r.id; ouvrirRobot(); ouvrirFiche(r, onglet); }
   else if (n === 'labo') { fiche.innerHTML = ''; document.title = 'Labo · L’Établi'; labo.ouvrir(id); }
   else if (n === 'ecole') { rail.innerHTML = ''; ouvrirEcole(id, onglet); }
   else if (n === 'python') { rail.innerHTML = ''; ouvrirPython(id, onglet); }
   else if (n === 'ia') { document.title = 'IA · L’Établi'; ouvrirIA(id); }
+  else if (n === 'premier') { rail.innerHTML = ''; ouvrirPremier(); }
+  else if (n === 'panne') { rail.innerHTML = ''; ouvrirPanne(id); }
   else if (n === 'debuter') ouvrirGuide(id);
   else if (n === 'ouverts') ouvrirOuverts();
   else ouvrirComparer();
   lexique();
 }
-addEventListener('hashchange', () => { if (/^#(ecole\/.|python)/.test(location.hash)) { aller(); return; } const garde3d = aller(), o = $('.onglets', fiche); if (garde3d || page === 'ia' && scrollY > 200) { if (o && o.getBoundingClientRect().top < 0) o.scrollIntoView(); } else if (scrollY > 200 && !location.hash.startsWith('#debuter/')) scrollTo(0, 0); });
+addEventListener('hashchange', () => { if (/^#(ecole\/.|python|panne\/.)/.test(location.hash)) { aller(); return; } const garde3d = aller(), o = $('.onglets', fiche); if (garde3d || page === 'ia' && scrollY > 200) { if (o && o.getBoundingClientRect().top < 0) o.scrollIntoView(); } else if (scrollY > 200 && !location.hash.startsWith('#debuter/')) scrollTo(0, 0); });
 const remplirRail = (l, actif, lien, img, sous) => { rail.innerHTML = l.map(o => `<a href="#${lien}/${o.id}"${o === actif ? ' aria-current="true"' : ''}>${img(o)}<span><b>${texteFr(o.nom)}</b><small>${texteFr(sous(o))}</small></span></a>`).join(''); const a = $('[aria-current]', rail); if (a && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = a.offsetLeft - 20; };
 
 /* ---------- cartes ---------- */
@@ -137,8 +143,8 @@ function montrerRobot() { S?.tourner(false); S?.montrerRobot(projet.id); outils.
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-stl],[data-voir],[data-zip],[data-vers],[data-atelier],#retour'); if (!b) return; const d = b.dataset;
   if (b.closest('#outils,#planche') || page === 'labo') return; if (b.id === 'retour') return ouvrirRobot(); if (d.atelier) { if (!monteur) return; taire(); outils.onclick = null; $('#retour').hidden = true; d.atelier === 'essai' ? monteur.essayer(projet) : monteur.monter(projet); if (scrollY > 80) scrollTo({ top: 0, behavior: 'smooth' }); return; } if (d.vers) return document.getElementById(d.vers).scrollIntoView({ behavior: 'smooth' });
-  if (d.zip) { const l = [...PIECES._essai.map(x => ['0-piece-temoin.stl', x]), ...PIECES[d.zip].map(x => [`${d.zip}-${x.nom}-x${x.nb}.stl`, x])]; return enregistrer(zip(await Promise.all(l.map(async ([n, x]) => [n, await stl(x.stl)]))), `${d.zip}-impression-3d.zip`); }
-  const [r, i] = (d.stl || d.voir).split('/'), x = PIECES[r][i], o = await stl(x.stl);
+  if (d.zip) { const l = [...PIECES._essai.map(x => ['0-piece-temoin.stl', x]), ...PIECES[d.zip].map(x => [`${d.zip}-${x.nom}-x${x.nb}.stl`, x])]; return enregistrer(zip(await Promise.all(l.map(async ([n, x]) => [n, await stl(await stlDe(x))]))), `${d.zip}-impression-3d.zip`); }
+  const [r, i] = (d.stl || d.voir).split('/'), x = PIECES[r][i], o = await stl(await stlDe(x));
   if (d.stl) return enregistrer(new Blob([o], { type: 'model/stl' }), `${r === '_essai' ? '' : r + '-'}${x.nom}.stl`);
   if (!S) return; taire(); monteur.arret(); S.montrerPiece(o); outils.hidden = true; $('#retour').hidden = false; $('#retour').textContent = `${nomPiece(x.nom)} : revenir à ${projet.nom}`; scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -163,7 +169,7 @@ function ouvrirOuverts() {
 /* ---------- lexique au clic ---------- */
 const carteMot = $('#mot'), motifs = Object.keys(MOTS).sort((a, b) => b.length - a.length), reMot = new RegExp(`(?<![\\p{L}\\d])(${motifs.map(m => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(s?)(?![\\p{L}\\d])`, 'iu'), cleMot = w => motifs.find(m => m.toLowerCase() === w.toLowerCase());
 function lexique() {
-  carteMot.hidden = true; if (!['robots', 'cartes', 'debuter', 'ia', 'ecole'].includes(page)) return;
+  carteMot.hidden = true; if (!['robots', 'cartes', 'debuter', 'ia', 'ecole', 'premier', 'panne'].includes(page)) return;
   for (const sec of $$('section:not(#g-lexique)', fiche)) { const vus = new Set(), w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, n => n.parentElement.closest('a,button,code,pre,h2,h3,h4,svg,thead,form,label,small,summary,nav,textarea,.exo') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT), l = []; while (w.nextNode()) l.push(w.currentNode);
     for (let n of l) for (let k = 0; k < 4 && n; k++) { const m = reMot.exec(n.data); if (!m) break; const c = cleMot(m[1]), suite = n.splitText(m.index), reste = suite.splitText(m[0].length); if (!vus.has(c)) { vus.add(c); const b = document.createElement('button'); b.type = 'button'; b.className = 'mot'; b.dataset.mot = c; b.textContent = m[0]; suite.replaceWith(b); } n = reste; } }
 }
@@ -186,5 +192,11 @@ function ouvrirComparer() {
 /* ---------- langue ---------- */
 const choixLangue = $('#langue'); choixLangue.innerHTML = LANGUES.map(([c, n]) => `<option value="${c}"${c === LANGUE ? ' selected' : ''}>${n}</option>`).join('');
 choixLangue.onchange = () => { garde.ecrire('langue', choixLangue.value); const u = new URL(location.href); u.searchParams.delete('lang'); if (u.href === location.href) location.reload(); else location.replace(u); };
+/* ---------- mode sombre, sons, mascotte ---------- */
+const bSon = $('#b-son'), bTheme = $('#b-theme'), prefere = matchMedia('(prefers-color-scheme:dark)');
+const theme = () => { const t = garde.lire('theme', null) || (prefere.matches ? 'sombre' : 'clair'); document.documentElement.dataset.theme = t; bTheme.setAttribute('aria-pressed', t === 'sombre'); }; theme(); prefere.addEventListener('change', theme);
+bTheme.onclick = () => { garde.ecrire('theme', document.documentElement.dataset.theme === 'sombre' ? 'clair' : 'sombre'); theme(); };
+bSon.setAttribute('aria-pressed', sonActif()); bSon.onclick = () => { changeSon(!sonActif()); bSon.setAttribute('aria-pressed', sonActif()); son('ok'); };
+monterMascotte();
 aller();
 window.__etabli = { S, labo, monteur, aller };

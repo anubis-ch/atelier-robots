@@ -1,0 +1,5 @@
+// Liste les textes pas encore traduits dans une langue : node langues/manque.mjs en
+import { build } from 'esbuild'; import { greffon, unites, OU, pageUnites, piecesEnJs, lireLangue } from '../traduction.mjs'; import { readFileSync } from 'node:fs';
+const ph = { name: 'p', setup(b) { b.onResolve({ filter: /^virtuel:/ }, () => ({ path: 'p', namespace: 'p' })); b.onLoad({ filter: /.*/, namespace: 'p' }, () => ({ contents: 'export default {};export const stlDe=0', loader: 'js' })); } };
+await build({ stdin: { contents: `import './src/main.js'`, resolveDir: '.' }, bundle: true, write: false, plugins: [ph, greffon], loader: { '.css': 'text', '.py': 'text', '.txt': 'text' }, format: 'iife' }); piecesEnJs(JSON.parse(readFileSync('src/pieces.json', 'utf8'))); pageUnites(readFileSync('src/page.html', 'utf8'));
+const d = lireLangue(process.argv[2] || 'en'); let f = ''; for (const u of unites.keys()) if (!d[u]) { if (OU.get(u) !== f) console.log('## ' + (f = OU.get(u))); console.log(u.replace(/\n/g, '⏎')); }

@@ -2,6 +2,7 @@
 // Dans les tests : sortie (tout ce qui est affiché), lignes, code, relance(saisies…) et leve(Erreur, fonction, valeurs…).
 const py = (s, ...v) => String.raw(s, ...v).replace(/^\n/, '').replace(/\s+$/, '');
 const affiche = (...l) => ({ attendu: l.join('\n') });
+import { ROBOT_EXOS } from './robot-exos.js';
 export const EXOS = [
   { id: 'bonjour', ch: 3, nom: 'Mon premier message', but: 'Affiche exactement : `Bonjour, monde !`', depart: py`
 # Écris ton programme ici
@@ -524,4 +525,5 @@ for d in [100, 45, 12]:
     print(d, decide(d))
 `, tests: [['decide(100) == "avance"', 'À 100 cm, la voie est libre : `avance`.'], ['decide(5) == "tourne"', 'À 5 cm, il faut tourner.'], ['decide(30) == "ralentis"', 'À 30 cm, il faut ralentir.'], ['decide(20) == "ralentis"', 'Regarde le seuil : 20 n’est pas « moins de 20 ».'], ['decide(50) == "avance"', 'Regarde le seuil : 50 n’est pas « moins de 50 ».']], indice: 'C’est le même programme que Roulo, écrit en Python.' },
 ];
+EXOS.push(...ROBOT_EXOS);
 export const PROPRES = EXOS.length;

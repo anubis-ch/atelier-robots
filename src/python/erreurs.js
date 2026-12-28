@@ -44,6 +44,9 @@ const R = [
   ['AttributeError', /'(.+?)' object has no attribute '(.+?)'/, (m, e) => { const s = /Did you mean: '(.+?)'/.exec(e.suggestion || ''); return ['Cette action n’existe pas ici', `Une valeur de type ${m[1]} ne sait pas faire ${m[2]}.`, s ? `Tu voulais peut-être écrire ${s[1]}.` : m[1] === 'NoneType' ? 'La variable contient None : une fonction n’a rien renvoyé.' : 'append est pour les listes, upper pour les textes.']; }],
   ['ModuleNotFoundError', /named '(.+?)'/, m => ['Ce module n’est pas là', `Python ne trouve pas ${m[1]}.`, 'Vérifie l’orthographe. Certains modules marchent seulement sur ton ordinateur, pas dans cette page.']],
   ['FileNotFoundError', /./, () => ['Fichier introuvable', 'Ce fichier n’existe pas dans le dossier du programme.', 'Crée-le d’abord avec le mode "w", ou vérifie son nom.']],
+  ['ChocMur', /./, () => ['Le robot a heurté un mur', 'À cette ligne, il a avancé alors que la voie était bouchée.', 'Compte les cases, ou demande-lui de regarder avant : if mur():']],
+  ['SansEtoile', /./, () => ['Il n’y a pas d’étoile ici', 'Le robot a voulu ramasser une étoile sur une case vide.', 'Vérifie avant de ramasser : if etoile():']],
+  ['BatterieVide', /./, () => ['La batterie du robot est vide', 'Il a fait 400 mouvements sans finir. Il tourne sans doute en rond.', 'Regarde ta boucle : qu’est-ce qui doit l’arrêter ?']],
   ['RecursionError', /./, () => ['La fonction s’appelle sans fin', 'Elle se rappelle elle-même et ne s’arrête jamais.', 'Ajoute un cas où elle renvoie un résultat sans se rappeler.']],
   ['AssertionError', /./, () => ['Une vérification a échoué', 'assert a trouvé une valeur différente de celle attendue.', 'Affiche les deux valeurs avant de les comparer.']],
 ];
