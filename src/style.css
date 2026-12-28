@@ -140,3 +140,4 @@ body[data-page=labo] .etiquettes{display:none}
 .langue{display:flex;align-items:center;margin-left:8px}.langue select{background:#0a3a26;color:#fff;border:1px solid #5f8f78;border-radius:6px;min-height:34px;padding:0 8px;font:inherit}
 @media(max-width:780px){.accueil-python{grid-template-columns:minmax(0,1fr)}.accueil-python figure{max-width:150px}.scene-pas,.trois{grid-template-columns:minmax(0,1fr)}.boites{grid-template-columns:1fr 1fr}.boite-py{padding:14px 15px}.lettres b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.engrenage,.ligne-py,.neuve,.wagon.neuf{animation:none}}
+.noms{pointer-events:none}.noms .nom-piece{paint-order:stroke;stroke:#eef2eb;stroke-width:5px;stroke-linejoin:round}.niveaux+h4{margin-top:12px}
