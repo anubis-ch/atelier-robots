@@ -1,10 +1,12 @@
 # L'Établi
 
-> **In English:** L'Établi ("The Workbench") is a free, offline website that teaches robotics to complete beginners. It includes 15 robot plans with parts lists, 3D-printable STL files, wiring and code, plus a wiring lab that explains your mistakes, 3D assembly and hands-on AI exercises. Download `index.html` and open it in your browser: nothing to install. The site is in French. The plans are a first version and have not been built on real hardware yet. MIT licence: use it, change it, share it.
+**[Ouvrir le site](https://anubis-ch.github.io/atelier-robots/)** (open the website)
+
+> **In English:** L'Établi ("The Workbench") is a free, offline website that teaches robotics to complete beginners. It includes 15 robot plans with parts lists, 3D-printable STL files, wiring and code, plus a wiring lab that explains your mistakes, 3D assembly and hands-on AI exercises. [Open it online](https://anubis-ch.github.io/atelier-robots/), or download `index.html` to use it offline: nothing to install. The site is in French. The plans are a first version and have not been built on real hardware yet. MIT licence: use it, change it, share it.
 
 Quinze robots à construire soi-même, expliqués à quelqu'un qui n'a jamais soudé.
 
-Ouvre `L'Établi.html` d'un double-clic. Rien à installer, pas besoin d'Internet.
+Ouvre [le site en ligne](https://anubis-ch.github.io/atelier-robots/), ou télécharge `L'Établi.html` et ouvre-le d'un double-clic. Rien à installer, et le fichier téléchargé marche sans Internet.
 
 - **Débuter** : électricité, soudure, multimètre, servos, premier programme, impression 3D, lexique.
 - **Robots** : quinze plans, à monter en 3D pièce par pièce, avec pièces, fichiers STL, servos, câblage, montage, code et pannes.
